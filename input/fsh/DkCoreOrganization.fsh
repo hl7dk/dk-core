@@ -9,7 +9,6 @@ Description: "HL7 Denmark core profile for a danish health organization"
   * ^slicing.discriminator.path = "system"
   * ^slicing.rules = #open
 * identifier contains
-    EAN-ID 0..1 and
     SOR-ID 0..1 and
     KOMBIT-ORG-ID 0..1 and
     Ydernummer 0..1 and
@@ -17,8 +16,6 @@ Description: "HL7 Denmark core profile for a danish health organization"
     Kommunekode 0..1 and
     Regionskode 0..1 and
     ProducentID 0..1
-* identifier[EAN-ID] only GLNIdentifier
-  * ^short = "GLN identifier, [DA] EAN-nummer"
 * identifier[SOR-ID] only SORIdentifier
   * ^short = "[DA] SOR-id"
 * identifier[KOMBIT-ORG-ID] only KombitOrgIdentifier
@@ -112,8 +109,6 @@ Usage: #example
 * identifier[=].value = "12345678901"
 * identifier[+].system = "http://cvr.dk"
 * identifier[=].value = "26919991"
-* identifier[+].system = "http://www.gs1.org/gln"
-* identifier[=].value = "5798002472264"
 * identifier[+].system = "https://kombit.dk/sts/organisation"
 * identifier[=].value = "urn:uuid:a107fd1e-9f35-422c-9d1e-add097bbf4a6"
 * type = $sct#264372000
@@ -136,8 +131,6 @@ Description: "Example hospital department with the orthopedic surgery specialty"
 Usage: #example
 * identifier[0].system = "urn:oid:1.2.208.176.1.1"
 * identifier[=].value = "12345678901"
-* identifier[+].system = "http://www.gs1.org/gln"
-* identifier[=].value = "5798002472264"
 * name = "Ortopædkirurgisk sengeafdeling"
 * type = $sct#551611000005102
 
@@ -148,8 +141,6 @@ Description: "Example hospital sub-department with the orthopedic surgery specia
 Usage: #example
 * identifier[0].system = "urn:oid:1.2.208.176.1.1"
 * identifier[=].value = "12345678901"
-* identifier[+].system = "http://www.gs1.org/gln"
-* identifier[=].value = "5798002472264"
 * name = "Ortopædkirurgisk sengeafsnit"
 * type = $sct#551611000005102
 * partOf.reference = "Organization/8510eec9-180b-4e9c-95b6-02fad9f853d3"
