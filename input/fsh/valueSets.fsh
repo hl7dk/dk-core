@@ -1093,3 +1093,12 @@ Description: "FHIR request-status value set with the Danish designation suppleme
 * include codes from system http://hl7.org/fhir/request-status
 * ^extension[0].url = $vs-supplement
 * ^extension[0].valueCanonical = "http://hl7.dk/fhir/core/CodeSystem/request-status-dk-supplement"
+
+ValueSet: VaccineATCCodes
+Id: dk-core-vaccine-atc-codes
+Title: "DK Vaccine ATC Codes"
+Description: "WHO ATC codes for vaccines, being the codes that descend from J07, which is the root supertype concept for vaccines in the ATC classification."
+* ^status = #active
+* ^experimental = false
+* ^copyright = "This value set includes content from the WHO ATC classification, which is copyright © World Health Organization Collaborating Centre for Drug Statistics Methodology. See https://www.who.int/tools/atc-ddd-toolkit/atc-classification"
+* codes from system $atc where concept is-a #J07

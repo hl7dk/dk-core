@@ -47,7 +47,7 @@ Description: "HL7 Denmark core profile for professionally asserted conditions, a
   * system = $icd10-danish-extensions
 * code.coding[ICPC2code] ^short = "ICPC2 code"
   * system 1..
-  * system = "urn:oid:1.2.208.176.2.31"
+  * system = $icpc-2
 * subject only Reference(DkCorePatient)
 * recorder only Reference(DkCorePractitioner or DkCorePractitionerRole or DkCorePatient or DkCoreRelatedPerson)
 * asserter only Reference(DkCorePractitioner or DkCorePractitionerRole)
@@ -97,7 +97,7 @@ Usage: #example
 Instance: JohnFracture
 InstanceOf: DkCoreCondition
 Title: "John fraktur"
-Description: "Johns fraktur-diagnose, udskrivningsdiagnose fra hospitalet med tillægskode"
+Description: "Johns fraktur-diagnose, udskrivningsdiagnose fra hospitalet med tillægskode. Diagnosekoden (DS721) og tillægskoden (TUL1) angives som to separate codings, ikke som den sammensatte SKS-notation DS721+TUL1."
 Usage: #example
 * code.coding[ICD10Diagnosis] = $icd10#S72.1 "Pertrokantær femurfraktur"
 * code.text = "Pertrokantær femurfraktur, højresidig"
