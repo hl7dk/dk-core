@@ -67,14 +67,14 @@ Usage: #example
 
 Instance: MaxServiceRequest
 InstanceOf: DkCorePersonServiceRequest
-Title: "Request for nursing care of John."
-Description: "Request for nursing care of John."
+Title: "Request for nursing care of Max."
+Description: "Request for nursing care of Max."
 Usage: #example
 * language = #da
 * status = #active
 * intent = #plan
 * priority = http://hl7.org/fhir/request-priority#routine
-* subject.reference = "Patient/john"
+* subject.reference = "Patient/Max"
 * category = $sct#658161000005107 "hjemmesygepleje"
 * code = $sct#225358003 "sårbehandling og -pleje"
 * orderDetail = $sct#410379003 "overvågning af forbindingskift/sårpleje"

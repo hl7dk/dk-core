@@ -308,7 +308,9 @@ Title: "DK Extended Patient Contact Relationship"
 Description: "DK Extended Patient Contact Relationship"
 * ^experimental = false
 * ^status = #active
-* include codes from valueset http://hl7.org/fhir/ValueSet/patient-contactrelationship
+// Equivalent to the core patient-contactrelationship value set. It is included as a system rather
+// than imported, because a valueset-supplement only applies to systems included directly.
+* include codes from system http://terminology.hl7.org/CodeSystem/v2-0131 where concept is-not-a #O
 * include codes from valueset dk-core-RelatedPersonRelationshipTypes
 // Declare the Danish v2-0131 (contact role) designation supplement
 * ^extension[0].url = $vs-supplement
