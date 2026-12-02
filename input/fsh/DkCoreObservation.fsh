@@ -175,6 +175,7 @@ InstanceOf: DkCoreObservation
 Title: "Else's urine dipstick"
 Description: "Example of a urine dipstick result for the patient Else"
 Usage: #example
+* language = #da
 * status = #final
 * code.coding[0] = $NPU#NPU03987 "U—Leukocytes; arb.c.(proc.) = ?"
 * code.coding[+] = $sct#252385000 "måling af leukocytesterase vha. urinstix"
@@ -189,6 +190,7 @@ InstanceOf: dk-core-observation
 Usage: #example
 Title: "ElsePainVRS"
 Description: "Elses smerte målt med VRS"
+* language = #da
 * subject = Reference(else)
 * code.coding = $sct#1144798005 "smerteintensitetsscore på verbal smerteskala"
 * valueCodeableConcept.coding[0].system = "http://localSystem.dk"

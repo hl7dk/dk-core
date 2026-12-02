@@ -72,6 +72,7 @@ InstanceOf: DkCoreCondition
 Title: "Else Graviditet"
 Description: "Else Graviditet, tilstandskode som indberettes ifm Elses ambulante forløb (fx jordemoder), og ved eventuel indlæggelse i graviditeten"
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#Z34.0 "Graviditet, førstegangsfødende"
 * subject.reference = "Patient/else"
 * category = $condition-category#encounter-diagnosis
@@ -84,6 +85,7 @@ InstanceOf: DkCoreCondition
 Title: "John diabetes"
 Description: "Johns diabetes-diagnose, udskrivningsdiagnose fra hospitalet fx til brug i indberetning og epikrise"
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#E11 "Type 2-diabetes"
 * subject.reference = "Patient/john"
 * asserter.reference = "Practitioner/AbrahamLaege"
@@ -99,6 +101,7 @@ InstanceOf: DkCoreCondition
 Title: "John fraktur"
 Description: "Johns fraktur-diagnose, udskrivningsdiagnose fra hospitalet med tillægskode. Diagnosekoden (DS721) og tillægskoden (TUL1) angives som to separate codings, ikke som den sammensatte SKS-notation DS721+TUL1."
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#S72.1 "Pertrokantær femurfraktur"
 * code.text = "Pertrokantær femurfraktur, højresidig"
 * subject.reference = "Patient/john"
@@ -116,6 +119,7 @@ InstanceOf: DkCoreCondition
 Title: "John mistanke om Modermærkekræft"
 Description: "Johns mistanke om modermærkekræft i huden, kan fx bruges som henvisningsdiagnosese"
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#C43 "Modermærkekræft i huden"
 * subject.reference = "Patient/john"
 * asserter.reference = "Practitioner/AbrahamLaege"
@@ -130,6 +134,7 @@ InstanceOf: DkCoreCondition
 Title: "John pacemaker"
 Description: "Johns status efter pacemakeroperation, udtrykt semantisk korrekt med fund frem for operationskode"
 Usage: #example
+* language = #da
 * code = $sct#441509002 "kardiel pacemaker in situ"
 * subject.reference = "Patient/john"
 * recorder.reference = "Practitioner/AbrahamLaege"
@@ -146,6 +151,7 @@ InstanceOf: DkCoreCondition
 Title: "Else essentiel hypertension (ICD-10)"
 Description: "Else, forhøjet blodtryk. Viser hvordan en diagnose udtrykkes med en almindelig international ICD-10-kode i ICD10Diagnosis-slicet."
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#I10 "Essentiel hypertension"
 * code.text = "Forhøjet blodtryk"
 * subject.reference = "Patient/else"
@@ -165,6 +171,7 @@ InstanceOf: DkCoreCondition
 Title: "Else salmonella-artritis (dansk ICD-10-udvidelse)"
 Description: "Else, salmonella-artritis. Viser brug af en dansk SKS-specifik ICD-10-udvidelse (icd10-danish-extensions#A02.2A) sammen med den overordnede internationale ICD-10-kode (A02.2)."
 Usage: #example
+* language = #da
 * code.coding[ICD10Diagnosis] = $icd10#A02.2 "Lokaliseret salmonellainfektion"
 * code.coding[ICD10DanishExtension] = $icd10-danish-extensions#A02.2A "Salmonella arthritis"
 * code.text = "Salmonella-artritis"

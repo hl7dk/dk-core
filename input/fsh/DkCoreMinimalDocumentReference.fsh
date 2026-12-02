@@ -40,6 +40,7 @@ Instance: 94e65db8-2f0c-4a2c-a7c9-06a160d59a12
 InstanceOf: DkCoreMinimalDocumentReference
 Title: "APD-DK DocumentReference instance of DkCoreMinimalDocumentReference."
 Description: "APD-DK DocumentReference instance of DkCoreMinimalDocumentReference, containing relevant metadata"
+* language = #da
 * contained[+] = 42cb9200-f421-4d08-8391-7d51a2503cb4
 * contained[+] = 8fa7df76-bec2-4fe2-9a44-750030a0eda0
 * contained[+] = 37628912-7816-47a3-acd8-396b610be142
@@ -72,6 +73,7 @@ Instance: 94e65db8-2f0c-4a2c-a7c9-06a160d59a13
 InstanceOf: DkCoreMinimalDocumentReference
 Title: "PLR-DK DocumentReference instance of DkCoreMinimalDocumentReference."
 Description: "PLR-DK DocumentReference instance of DkCoreMinimalDocumentReference, containing relevant metadata"
+* language = #da
 * contained[+] = 42cb9200-f421-4d08-8391-7d51a2503cb4
 * contained[+] = 8fa7df76-bec2-4fe2-9a44-750030a0eda0
 * contained[+] = 37628912-7816-47a3-acd8-396b610be142

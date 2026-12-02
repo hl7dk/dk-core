@@ -34,6 +34,7 @@ InstanceOf: DkCoreDiagnosticReport
 Title: "Else's TOBS measurements and urin stix"
 Description: "An example of urin stix and TOBS (Danish: Tidlig opsporing af begyndende sygdom) organized as a DiagnosticReport."
 Usage: #example
+* language = #da
 * status = 	http://hl7.org/fhir/diagnostic-report-status#final
 * code = $LOINC#11506-3 "Progress note"
 * subject = Reference(else)
@@ -54,6 +55,7 @@ InstanceOf: DkCoreDiagnosticReport
 Title: "Else's Laboratory report using EHDS value sets"
 Description: "An example of clinical chemistry report."
 Usage: #example
+* language = #da
 * status = 	http://hl7.org/fhir/diagnostic-report-status#final
 * code = $LOINC#11502-2 "Laboratory report"
 * subject = Reference(else)

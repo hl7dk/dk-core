@@ -54,6 +54,7 @@ InstanceOf: DkCorePersonServiceRequest
 Title: "Request for nursing care of John."
 Description: "Request for nursing care of John."
 Usage: #example
+* language = #da
 * status = #active
 * intent = #plan
 * priority = http://hl7.org/fhir/request-priority#routine
@@ -69,6 +70,7 @@ InstanceOf: DkCorePersonServiceRequest
 Title: "Request for nursing care of John."
 Description: "Request for nursing care of John."
 Usage: #example
+* language = #da
 * status = #active
 * intent = #plan
 * priority = http://hl7.org/fhir/request-priority#routine
