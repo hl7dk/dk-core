@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 900" width="1770" height="900" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Danish terminology: what is generated and where it is hosted</title>
+  <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well.</desc>
+  <style>
+    text { fill: #1f2933; font-size: 13px; }
+    .h { font-size: 20px; font-weight: 700; }
+    .sub { fill: #5b6770; font-size: 13px; }
+    .col { fill: #5b6770; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .b { font-weight: 700; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 11px; fill: #5b6770; }
+    .s { font-size: 12px; fill: #5b6770; }
+    .lab { font-size: 11px; fill: #3d4852; font-weight: 600; }
+    .box { fill: #f6f8fa; stroke: #c3ccd4; stroke-width: 1.2; }
+    .src { fill: #e9ecef; stroke: #c3ccd4; stroke-width: 1.2; }
+    .rp { fill: #f6f8fa; stroke: #1a6fd4; stroke-width: 1.6; }
+    .rn { fill: #f6f8fa; stroke: #1a8a5a; stroke-width: 1.6; }
+    .hp { fill: #e8f1fc; stroke: #1a6fd4; stroke-width: 1.6; }
+    .hn { fill: #e6f5ee; stroke: #1a8a5a; stroke-width: 1.6; }
+    .base { fill: #f1f3f5; stroke: #7b8794; stroke-width: 1.4; stroke-dasharray: 6 4; }
+    .note { fill: #fff4e0; stroke: #b26a00; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .info { fill: #f6f8fa; stroke: #c3ccd4; stroke-width: 1.2; }
+    .arrow { stroke: #8795a1; stroke-width: 1.6; fill: none; stroke-dasharray: 6 5; marker-end: url(#a);
+              animation: flow 0.9s linear infinite; }
+    .arrowd { stroke: #8795a1; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#a);
+               animation: flowd 1.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -11; } }
+    @keyframes flowd { to { stroke-dashoffset: -9; } }
+    @media (prefers-reduced-motion: reduce) { .arrow, .arrowd { animation: none; } }
+    .tp { fill: #1a6fd4; font-weight: 700; }
+    .tn { fill: #1a8a5a; font-weight: 700; }
+    .tw { fill: #b26a00; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8795a1"/>
+    </marker>
+  </defs>
+
+  <rect width="1770" height="900" fill="#ffffff"/>
+
+  <text x="24" y="38" class="h">Danish terminology: what is generated, and where it is hosted</text>
+  <text x="24" y="60" class="sub">Output files are committed under fhir/. DK Core refers to everything by canonical URL; it does not carry these code systems itself.</text>
+  <text x="24" y="96" class="col">SOURCE</text>
+  <text x="250" y="96" class="col">GENERATOR (scripts/)</text>
+  <text x="510" y="96" class="col">RESOURCE (fhir/)</text>
+  <text x="1010" y="96" class="col">HOSTED ON</text>
+  <text x="1430" y="96" class="col">ALREADY EXISTS (international)</text>
+  <rect class="src" x="24" y="120" width="190" height="80" rx="8"/>
+  <text x="38" y="146" class="b">KiAP ICPC-2-DK</text>
+  <text x="38" y="166" class="s">Access file (.accdb), v4.4</text>
+  <text x="38" y="185" class="s">Danish labels and guidance</text>
+  <rect class="src" x="24" y="340" width="190" height="120" rx="8"/>
+  <text x="38" y="366" class="b">SKScomplete.txt</text>
+  <text x="38" y="386" class="s">Sundhedsdatastyrelsen,</text>
+  <text x="38" y="405" class="s">SKS download</text>
+  <text x="38" y="424" class="s">+ ICD-10 from tx.fhir.org</text>
+  <rect class="src" x="24" y="620" width="190" height="80" rx="8"/>
+  <text x="38" y="646" class="b">KiAP ICPC-2-DK</text>
+  <text x="38" y="666" class="s">same Access file,</text>
+  <text x="38" y="685" class="s">forward conversion table</text>
+  <path class="arrow" d="M214 160 H246"/>
+  <path class="arrow" d="M214 400 H246"/>
+  <path class="arrow" d="M214 660 H246"/>
+  <rect class="box" x="250" y="120" width="220" height="80" rx="8"/>
+  <text x="264" y="146" class="b">icpc2_da_supplement.py</text>
+  <text x="264" y="165" class="s">checks codes against the</text>
+  <text x="264" y="184" class="s">base ICPC-2 on tx.fhir.org</text>
+  <rect class="box" x="250" y="620" width="220" height="80" rx="8"/>
+  <text x="264" y="646" class="b">icpc2_icd10_conceptmap.py</text>
+  <text x="264" y="665" class="s">compares with the base</text>
+  <text x="264" y="684" class="s">ICPC-2 mapping and reports</text>
+  <rect class="box" x="250" y="220" width="220" height="380" rx="8"/>
+  <text x="264" y="250" class="b">sks_icd10_diff.py</text>
+  <text x="264" y="272" class="s">splits SKS into:</text>
+  <text x="264" y="298" class="s">• ICD-10 codes Denmark reuses</text>
+  <text x="276" y="318" class="s">→ Danish designations</text>
+  <text x="264" y="344" class="s">• non-diagnosis registers</text>
+  <text x="276" y="364" class="s">→ SKS fragment</text>
+  <text x="264" y="390" class="s">• D-hierarchy diagnoses</text>
+  <text x="276" y="410" class="s">→ legacy SKS diagnoses</text>
+  <text x="264" y="436" class="s">• Danish codes not in ICD-10</text>
+  <text x="276" y="456" class="s">→ ICD-10 Danish extensions</text>
+  <text x="264" y="498" class="s">Also writes the mapping CSV</text>
+  <text x="264" y="516" class="s">(git-ignored, not FHIR)</text>
+  <rect class="rp" x="510" y="120" width="440" height="80" rx="8"/>
+  <text x="524" y="146" class="b">CodeSystem-icpc2E-DK.json</text>
+  <text x="524" y="165" class="s">supplement · 686 concepts · da labels + guidance</text>
+  <text x="524" y="184" class="m">http://hl7.dk/fhir/core/CodeSystem/icpc2E-DK</text>
+  <path class="arrow" d="M470 160 H506"/>
+  <path class="arrow" d="M950 160 H1006"/>
+  <rect class="rp" x="510" y="220" width="440" height="80" rx="8"/>
+  <text x="524" y="246" class="b">CodeSystem-icd10-da.json</text>
+  <text x="524" y="265" class="s">supplement · 10,563 concepts · da designations</text>
+  <text x="524" y="284" class="m">http://hl7.dk/fhir/core/CodeSystem/icd10-da</text>
+  <path class="arrow" d="M470 260 H506"/>
+  <path class="arrow" d="M950 260 H1006"/>
+  <rect class="rn" x="510" y="320" width="440" height="80" rx="8"/>
+  <text x="524" y="346" class="b">CodeSystem-sks.json</text>
+  <text x="524" y="365" class="s">fragment · 38,157 concepts · own system</text>
+  <text x="524" y="384" class="m">OID 1.2.208.176.2.4 · system urn:oid:1.2.208.176.2.4</text>
+  <path class="arrow" d="M470 360 H506"/>
+  <path class="arrow" d="M950 360 H1006"/>
+  <rect class="rn" x="510" y="420" width="440" height="80" rx="8"/>
+  <text x="524" y="446" class="b">CodeSystem-sks-diagnoses.json</text>
+  <text x="524" y="465" class="s">complete · 25,064 concepts · legacy D-hierarchy</text>
+  <text x="524" y="484" class="m">OID 1.2.208.176.2.4.12 · system urn:oid:1.2.208.176.2.4.12</text>
+  <path class="arrow" d="M470 460 H506"/>
+  <path class="arrow" d="M950 460 H1006"/>
+  <rect class="rn" x="510" y="520" width="440" height="80" rx="8"/>
+  <text x="524" y="546" class="b">CodeSystem-icd10-danish-extensions.json</text>
+  <text x="524" y="565" class="s">complete · 14,501 concepts · not in plain ICD-10</text>
+  <text x="524" y="584" class="m">http://hl7.dk/fhir/core/CodeSystem/icd10-danish-extensions</text>
+  <path class="arrow" d="M470 560 H506"/>
+  <path class="arrow" d="M950 560 H1006"/>
+  <rect class="rn" x="510" y="620" width="440" height="80" rx="8"/>
+  <text x="524" y="646" class="b">ConceptMap-icpc2-icd10.json</text>
+  <text x="524" y="665" class="s">Danish KiAP mapping · 2,476 pairs · not the WONCA map</text>
+  <text x="524" y="684" class="m">http://hl7.dk/fhir/core/ConceptMap/icpc2-icd10</text>
+  <path class="arrow" d="M470 660 H506"/>
+  <path class="arrow" d="M950 660 H1006"/>
+  <rect class="hp" x="1010" y="104" width="300" height="200" rx="10"/>
+  <text x="1026" y="128" class="tp">FHIR/packages → fhir.tx.support</text>
+  <text x="1026" y="146" class="s">served by tx.fhir.org</text>
+  <text x="1026" y="172" class="b">icpc2E-DK</text>
+  <text x="1026" y="190" class="s">supplement: da labels, guidance</text>
+  <text x="1026" y="262" class="b">icd10-da</text>
+  <text x="1026" y="280" class="s">supplement: da designations</text>
+  <rect class="hn" x="1010" y="316" width="300" height="400" rx="10"/>
+  <text x="1026" y="334" class="tn">Nordic terminology server</text>
+  <text x="1026" y="351" class="s">tx-nordics.fhir.org</text>
+  <text x="1026" y="370" class="b">sks</text>
+  <text x="1026" y="388" class="s">standalone; non-diagnosis codes only</text>
+  <text x="1026" y="406" class="m">OID 1.2.208.176.2.4</text>
+  <text x="1026" y="442" class="b">sks-diagnoses</text>
+  <text x="1026" y="460" class="s">standalone, legacy D-hierarchy</text>
+  <text x="1026" y="478" class="s">DA022 = ICD-10 A02.2</text>
+  <text x="1026" y="496" class="m">OID 1.2.208.176.2.4.12</text>
+  <text x="1026" y="542" class="b">icd10-danish-extensions</text>
+  <text x="1026" y="560" class="s">own system, adds codes to ICD-10</text>
+  <text x="1026" y="578" class="s">keeps sksCode and baseCategory</text>
+  <text x="1026" y="642" class="b">icpc2-icd10 (ConceptMap)</text>
+  <text x="1026" y="660" class="s">Danish KiAP mapping</text>
+  <text x="1026" y="678" class="s">ICPC-2 → ICD-10 and extensions</text>
+  <rect class="base" x="1430" y="120" width="316" height="80" rx="8"/>
+  <text x="1444" y="146" class="b">ICPC-2 (WONCA), version 7.0</text>
+  <text x="1444" y="165" class="s">complete, 744 codes · tx.fhir.org</text>
+  <text x="1444" y="184" class="m">http://hl7.org/fhir/sid/icpc-2</text>
+  <rect class="base" x="1430" y="220" width="316" height="380" rx="8"/>
+  <text x="1444" y="246" class="b">ICD-10 (WHO), 2019-covid-expanded</text>
+  <text x="1444" y="265" class="s">international edition · tx.fhir.org</text>
+  <text x="1444" y="284" class="m">http://hl7.org/fhir/sid/icd-10</text>
+  <text x="1444" y="320" class="s">icd10-da adds Danish texts to its codes.</text>
+  <text x="1444" y="438" class="s">sks-diagnoses holds the same codes</text>
+  <text x="1444" y="456" class="s">with a D prefix, e.g. DA022.</text>
+  <text x="1444" y="538" class="s">The extensions add codes that</text>
+  <text x="1444" y="556" class="s">ICD-10 does not have.</text>
+  <rect class="base" x="1430" y="620" width="316" height="80" rx="8"/>
+  <text x="1444" y="646" class="b">ICPC-2 → ICD-10 (WONCA)</text>
+  <text x="1444" y="665" class="s">ConceptMap · 9,912 pairs · fhir.tx.support</text>
+  <text x="1444" y="684" class="m">.../ConceptMap/icpc-2-to-icd-10</text>
+  <path class="arrowd" d="M1310 160 H1426"/>
+  <text x="1370" y="153" class="lab" text-anchor="middle">supplements</text>
+  <path class="arrowd" d="M1310 260 H1426"/>
+  <text x="1370" y="253" class="lab" text-anchor="middle">supplements</text>
+  <path class="arrowd" d="M1310 460 H1426"/>
+  <text x="1370" y="453" class="lab" text-anchor="middle">D-prefixed form</text>
+  <path class="arrowd" d="M1310 560 H1426"/>
+  <text x="1370" y="553" class="lab" text-anchor="middle">extends</text>
+  <path class="arrowd" d="M1310 660 H1426"/>
+  <text x="1370" y="653" class="lab" text-anchor="middle">differs from</text>
+  <rect class="info" x="24" y="740" width="1722" height="116" rx="8"/>
+  <text x="40" y="766" class="b">How DK Core uses them (by canonical URL)</text>
+  <text x="40" y="790" class="s">• dk-core-diagnosis-codes: ICD-10 + the Danish extensions, declares the icd10-da supplement</text>
+  <text x="40" y="810" class="s">• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement</text>
+  <text x="40" y="830" class="s">• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12</text>
+  <rect x="24" y="872" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>
+  <text x="44" y="881" class="s">generated, goes to FHIR/packages</text>
+  <rect x="250" y="872" width="14" height="10" rx="2" fill="none" stroke="#1a8a5a" stroke-width="1.6"/>
+  <text x="270" y="881" class="s">generated, goes to the Nordic terminology server</text>
+  <rect x="560" y="872" width="14" height="10" rx="2" fill="#f1f3f5" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="580" y="881" class="s">already exists, not generated here</text>
+</svg>
