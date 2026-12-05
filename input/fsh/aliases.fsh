@@ -22,6 +22,7 @@ Alias: $icd10 = http://hl7.org/fhir/sid/icd-10
 Alias: $icpc2 = http://hl7.org/fhir/sid/icpc-2
 Alias: $icd10-danish-extensions = http://hl7.dk/fhir/core/CodeSystem/icd10-danish-extensions
 Alias: $icd10-da = http://hl7.dk/fhir/core/CodeSystem/icd10-da
+Alias: $icpc2E-DK = http://hl7.dk/fhir/core/CodeSystem/icpc2E-DK
 Alias: $vs-supplement = http://hl7.org/fhir/StructureDefinition/valueset-supplement
 Alias: $LOINC = http://loinc.org
 Alias: $IEEEx73 = urn:iso:std:iso:11073:10101
