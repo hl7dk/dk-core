@@ -44,7 +44,8 @@ Description: "HL7 Denmark core profile for requesting a service, such as diagnos
   * ^short = "[DA] Dansk SKS-specifik diagnosekode (afvigelse/tilføjelse ift. ICD-10)"
   * system 1..
   * system = $icd10-danish-extensions
-* reasonCode.coding[ICPC2code] ^short = "ICPC2 code"
+* reasonCode.coding[ICPC2code] from DkCoreIcpc2Codes (required)
+  * ^short = "ICPC2 code"
   * system 1..
   * system = $icpc-2
 
@@ -62,7 +63,7 @@ Usage: #example
 * category = $sct#658161000005107 "hjemmesygepleje"
 * code = $sct#225358003 "sårbehandling og -pleje"
 * orderDetail = $sct#410379003 "overvågning af forbindingskift/sårpleje"
-* reasonCode.coding[+] = $icpc-2#S97 "Chronic ulcer skin"
+* reasonCode.coding[+] = $icpc-2#S97 "Kronisk sår i hud"
 
 
 Instance: MaxServiceRequest

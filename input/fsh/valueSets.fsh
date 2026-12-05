@@ -24,6 +24,7 @@ Description: "Subdivision codes (Regional codes) used in Denmark"
 * $iso3166-2#DK-81
 * $iso3166-2#DK-85
 * $iso3166-2#DK-83
+* $iso3166-2#DK-86
 
 ValueSet: LoincBasicObservation
 Id: dk-core-LoincBasicObservation
@@ -979,6 +980,17 @@ Description: "Diagnosis codes usable in Denmark: international ICD-10 together w
 // Declare the Danish ICD-10 designation supplement so expansions render Danish text
 * ^extension[0].url = $vs-supplement
 * ^extension[0].valueCanonical = $icd10-da
+
+ValueSet: DkCoreIcpc2Codes
+Id: dk-core-icpc2-codes
+Title: "DK Core ICPC-2 Codes"
+Description: "All codes from ICPC-2 (International Classification of Primary Care, second edition), used to code conditions and reasons for contact in primary care. ICPC-2 is copyright WONCA; this value set only references the code system and does not redistribute its content."
+* ^status = #active
+* ^experimental = false
+* include codes from system $icpc-2
+// Declare the Danish ICPC-2 designation supplement (ICPC-2-DK) so expansions render Danish text
+* ^extension[0].url = $vs-supplement
+* ^extension[0].valueCanonical = $icpc2E-DK
 
 ValueSet: DkCoreSksObservationCodes
 Id: dk-core-sks-observation-codes

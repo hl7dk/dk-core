@@ -22,6 +22,7 @@ Alias: $icd10 = http://hl7.org/fhir/sid/icd-10
 Alias: $icpc2 = http://hl7.org/fhir/sid/icpc-2
 Alias: $icd10-danish-extensions = http://hl7.dk/fhir/core/CodeSystem/icd10-danish-extensions
 Alias: $icd10-da = http://hl7.dk/fhir/core/CodeSystem/icd10-da
+Alias: $icpc2E-DK = http://hl7.dk/fhir/core/CodeSystem/icpc2E-DK
 Alias: $vs-supplement = http://hl7.org/fhir/StructureDefinition/valueset-supplement
 Alias: $LOINC = http://loinc.org
 Alias: $IEEEx73 = urn:iso:std:iso:11073:10101
@@ -35,14 +36,14 @@ Alias: $v3-Confidentiality = http://terminology.hl7.org/CodeSystem/v3-Confidenti
 Alias: $v3-RoleCode = http://terminology.hl7.org/CodeSystem/v3-RoleCode
 Alias: $v3-ActPriority = http://terminology.hl7.org/CodeSystem/v3-ActPriority
 Alias: $v3-ActCode3.0.0 = http://terminology.hl7.org/ValueSet/v3-ActCode|3.0.0
-Alias: $atc = http://www.whocc.no/atc
-Alias: $icpc-2 = http://hl7.org/fhir/sid/icpc-2
 Alias: $immunization-origin = http://terminology.hl7.org/CodeSystem/immunization-origin
 // DDV (Det Danske Vaccinationsregister) XML schema namespace, base interface 1.4.0 + E1.
 // Source of truth: https://wiki.fmk-teknik.dk/fmk:ddv:extensions:e1
 Alias: $Ddv = http://vaccinationsregister.dk/schemas/2013/12/01
 Alias: $DdvVaccinationId = http://vaccinationsregister.dk/schemas/2013/12/01/VaccinationIdentifier
 Alias: $DdvVaccineId = http://vaccinationsregister.dk/schemas/2013/12/01/VaccineIdentifier
+Alias: $atc = http://www.whocc.no/atc
+Alias: $icpc-2 = http://hl7.org/fhir/sid/icpc-2
 Alias: $DanishXdsOid = urn:oid:1.2.208.184.100.9
 Alias: $MedComFormatOID = urn:oid:1.2.208.184.100.10
 Alias: $IANALanguageOID = urn:oid:2.16.840.1.113883.6.121

@@ -45,7 +45,8 @@ Description: "HL7 Denmark core profile for professionally asserted conditions, a
   * ^short = "[DA] Dansk SKS-specifik diagnosekode (afvigelse/tilføjelse ift. ICD-10)"
   * system 1..
   * system = $icd10-danish-extensions
-* code.coding[ICPC2code] ^short = "ICPC2 code"
+* code.coding[ICPC2code] from DkCoreIcpc2Codes (required)
+  * ^short = "ICPC2 code"
   * system 1..
   * system = $icpc-2
 * subject only Reference(DkCorePatient)
@@ -87,6 +88,7 @@ Description: "Johns diabetes-diagnose, udskrivningsdiagnose fra hospitalet fx ti
 Usage: #example
 * language = #da
 * code.coding[ICD10Diagnosis] = $icd10#E11 "Type 2 diabetes mellitus"
+* code.coding[ICPC2code] = $icpc-2#T90 "Diabetes type 2"
 * subject.reference = "Patient/john"
 * asserter.reference = "Practitioner/AbrahamLaege"
 * recorder.reference = "Practitioner/AbrahamLaege"
@@ -103,6 +105,8 @@ Description: "Johns fraktur-diagnose, udskrivningsdiagnose fra hospitalet med ti
 Usage: #example
 * language = #da
 * code.coding[ICD10Diagnosis] = $icd10#S72.1 "Pertrochanteric fracture"
+* code.coding[SKS-D] = urn:oid:1.2.208.176.2.4.12#DS721 "Pertrokantær femurfraktur"
+* code.coding[2] = $SKS#TUL1 "højresidig"
 * code.text = "Pertrokantær femurfraktur, højresidig"
 * subject.reference = "Patient/john"
 * asserter.reference = "Practitioner/AbrahamLaege"
