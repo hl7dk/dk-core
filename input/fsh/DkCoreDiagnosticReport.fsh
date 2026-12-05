@@ -34,6 +34,7 @@ InstanceOf: DkCoreDiagnosticReport
 Title: "Else's TOBS measurements and urin stix"
 Description: "An example of urin stix and TOBS (Danish: Tidlig opsporing af begyndende sygdom) organized as a DiagnosticReport."
 Usage: #example
+* language = #da
 * status = 	http://hl7.org/fhir/diagnostic-report-status#final
 * code = $LOINC#11506-3 "Progress note"
 * subject = Reference(else)
@@ -54,6 +55,7 @@ InstanceOf: DkCoreDiagnosticReport
 Title: "Else's Laboratory report using EHDS value sets"
 Description: "An example of clinical chemistry report."
 Usage: #example
+* language = #da
 * status = 	http://hl7.org/fhir/diagnostic-report-status#final
 * code = $LOINC#11502-2 "Laboratory report"
 * subject = Reference(else)
@@ -67,6 +69,8 @@ Usage: #example
 
 Instance: ElseINR
 InstanceOf: DkCoreObservation
+Title: "Else's INR"
+Description: "Example of an INR laboratory result for the patient Else"
 Usage: #example
 * status = #final
 * subject = Reference(else)
@@ -75,9 +79,12 @@ Usage: #example
 * valueQuantity.value = 1.00
 * valueQuantity.code = #1
 * valueQuantity.system = $ucum
+* performer = Reference(KliniskBiokemiHBY)
 
 Instance: ElseKalium
 InstanceOf: DkCoreObservation
+Title: "Else's potassium"
+Description: "Example of a potassium (kalium) laboratory result for the patient Else"
 Usage: #example
 * status = #final
 * subject = Reference(else)
@@ -86,9 +93,12 @@ Usage: #example
 * valueQuantity.value = 3.0
 * valueQuantity.code = #mmol/L
 * valueQuantity.system = $ucum
+* performer = Reference(KliniskBiokemiHBY)
 
 Instance: ElseNatrium
 InstanceOf: DkCoreObservation
+Title: "Else's sodium"
+Description: "Example of a sodium (natrium) laboratory result for the patient Else"
 Usage: #example
 * status = #final
 * subject = Reference(else)
@@ -97,3 +107,4 @@ Usage: #example
 * valueQuantity.value = 150
 * valueQuantity.code = #mmol/L
 * valueQuantity.system = $ucum
+* performer = Reference(KliniskBiokemiHBY)

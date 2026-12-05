@@ -20,6 +20,8 @@ Description: "HL7 Denmark core profile for requesting a service, such as diagnos
     SCTCode 0..1 and
     FFBConditionCode 0..1 and
     SKS 0..1 and
+    ICD10Diagnosis 0..1 and
+    ICD10DanishExtension 0..1 and
     ICPC2code 0..1
 * reasonCode.coding[FSIIIConditionCode] ^short = "[DA] FSIII tilstandskode"
   * system 1..
@@ -34,9 +36,17 @@ Description: "HL7 Denmark core profile for requesting a service, such as diagnos
 * reasonCode.coding[SKS] ^short = "[DA] Kode fra SKS, typisk diagnose eller procedure"
   * system 1..
   * system = "urn:oid:1.2.208.176.2.4.12"
+* reasonCode.coding[ICD10Diagnosis] from DkCoreDiagnosisCodes (required)
+  * ^short = "ICD-10 diagnosis code"
+  * system 1..
+  * system = $icd10
+* reasonCode.coding[ICD10DanishExtension] from DkCoreDiagnosisCodes (required)
+  * ^short = "[DA] Dansk SKS-specifik diagnosekode (afvigelse/tilføjelse ift. ICD-10)"
+  * system 1..
+  * system = $icd10-danish-extensions
 * reasonCode.coding[ICPC2code] ^short = "ICPC2 code"
   * system 1..
-  * system = "urn:oid:1.2.208.176.2.31"
+  * system = $icpc-2
 
 
 Instance: JohnsServiceRequest
@@ -44,6 +54,7 @@ InstanceOf: DkCorePersonServiceRequest
 Title: "Request for nursing care of John."
 Description: "Request for nursing care of John."
 Usage: #example
+* language = #da
 * status = #active
 * intent = #plan
 * priority = http://hl7.org/fhir/request-priority#routine
@@ -51,17 +62,19 @@ Usage: #example
 * category = $sct#658161000005107 "hjemmesygepleje"
 * code = $sct#225358003 "sårbehandling og -pleje"
 * orderDetail = $sct#410379003 "overvågning af forbindingskift/sårpleje"
+* reasonCode.coding[+] = $icpc-2#S97 "Chronic ulcer skin"
 
 
 Instance: MaxServiceRequest
 InstanceOf: DkCorePersonServiceRequest
-Title: "Request for nursing care of John."
-Description: "Request for nursing care of John."
+Title: "Request for nursing care of Max."
+Description: "Request for nursing care of Max."
 Usage: #example
+* language = #da
 * status = #active
 * intent = #plan
 * priority = http://hl7.org/fhir/request-priority#routine
-* subject.reference = "Patient/john"
+* subject.reference = "Patient/Max"
 * category = $sct#658161000005107 "hjemmesygepleje"
 * code = $sct#225358003 "sårbehandling og -pleje"
 * orderDetail = $sct#410379003 "overvågning af forbindingskift/sårpleje"
