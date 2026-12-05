@@ -20,7 +20,7 @@ SKS concepts should bind to and resolve them against the Nordic terminology serv
 <li><a href="{{res.path}}">{{res.title}}</a></li>
     {%- endif -%}
   {%- endif -%}
-{%- endfor -%}
+{%- endfor %}
 
 ### CodeSystem Supplements
 
@@ -32,7 +32,7 @@ SKS concepts should bind to and resolve them against the Nordic terminology serv
 <li><a href="{{res.path}}">{{res.title}}</a></li>
     {%- endif -%}
   {%- endif -%}
-{%- endfor -%}
+{%- endfor %}
 
 ### ConceptMaps
 
