@@ -92,6 +92,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Else's blood pressure"
 Description: "Example of a blood pressure measurement for the patient Else"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SNOMEDCT] = $sct#75367002
@@ -113,6 +114,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Else's body temperature"
 Description: "Example of a body temperature measurement for the patient Else"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SNOMEDCT] = $sct#276885007
@@ -128,6 +130,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Else's heart rate"
 Description: "Example of a heart rate measurement for the patient Else"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SNOMEDCT] = $sct#364075005
@@ -143,6 +146,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Else's respiration rate"
 Description: "Example of a respiration rate measurement for the patient Else"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SNOMEDCT] = $sct#86290005
@@ -173,6 +177,7 @@ InstanceOf: Bundle
 Title: "Else's TOBS measurements"
 Description: "An example of TOBS (Danish: Tidlig opsporing af begyndende sygdom), which includes level of consciousness, heart rate, respiration rate, blood pressure and temperature."
 Usage: #example
+* language = #da
 * type = #collection
 * timestamp = "2023-09-12T17:45:00.000Z"
 * entry[+].fullUrl = "http://hl7.dk/fhir/core/Patient/else"
@@ -218,6 +223,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Max's respiration rate"
 Description: "Example of a respiration rate measurement for the patient Max"
 Usage: #example
+* language = #da
 * status = #final
 * code.coding[SNOMEDCT] = $sct#86290005
 * code.coding[LOINC] = $LOINC#9279-1
@@ -232,6 +238,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Max's heart rate"
 Description: "Example of a heart rate measurement for the patient Max"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SKS] = $SKS#ZZ3140
@@ -247,6 +254,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Max's body temperature"
 Description: "Example of a body temperature measurement for the patient Max"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SKS] = $SKS#ZZ0253
@@ -262,6 +270,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Max's blood pressure"
 Description: "Example of a blood pressure measurement for the patient Max"
 Usage: #example
+* language = #da
 * status = #final
 * category = $observation-category#vital-signs
 * code.coding[SKS] = $SKS#ZZ3160
@@ -282,6 +291,7 @@ InstanceOf: DkCoreBasicObservation
 Title: "Max's oxygen saturation"
 Description: "Example of an oxygen saturation measurement for the patient Max"
 Usage: #example
+* language = #da
 * category = $observation-category#vital-signs
 * status = #final
 * code.coding[LOINC] = $LOINC#2708-6 "Oxygen saturation in Arterial blood"
@@ -322,6 +332,7 @@ InstanceOf: Bundle
 Title: "Max TOKS measurements, including Glasgow Coma Scale assesment"
 Description: "An example of TOBS (Danish: Tidlig opsporing af begyndende sygdom), which includes level of consciousness, heart rate, respiration rate, blood pressure and temperature."
 Usage: #example
+* language = #da
 * type = #collection
 * timestamp = "2023-08-08T13:30:00.000Z"
 * entry[+].fullUrl = "http://hl7.dk/fhir/core/Patient/Max"

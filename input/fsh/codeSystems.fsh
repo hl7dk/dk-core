@@ -123,7 +123,7 @@ Description: "Greenland municipality codes as defined by https://www.iso.org/obp
 
 CodeSystem: MunicipalityCodes
 Id: dk-core-municipality-codes
-Title: "DK Municipality Codes"
+Title: "DK Municipality Code System"
 Description: "Municipality codes as defined by https://danmarksadresser.dk/adressedata/kodelister/kommunekodeliste/ and https://sundhedsdatastyrelsen.dk/-/media/sds/filer/rammer-og-retningslinjer/patientregistrering/relaterede/kommuneklassifikation.pdf"
 * ^experimental = false
 * ^status = #active
