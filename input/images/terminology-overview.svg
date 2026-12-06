@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 900" width="1770" height="900" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 1020" width="1770" height="1020" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">Danish terminology: what is generated and where it is hosted</title>
-  <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well.</desc>
+  <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well. The NPU laboratory terminology is also hosted on the Nordic terminology server, but is not generated here.</desc>
   <style>
     text { fill: #1f2933; font-size: 13px; }
     .h { font-size: 20px; font-weight: 700; }
@@ -36,7 +36,7 @@
     </marker>
   </defs>
 
-  <rect width="1770" height="900" fill="#ffffff"/>
+  <rect width="1770" height="1020" fill="#ffffff"/>
 
   <text x="24" y="38" class="h">Danish terminology: what is generated, and where it is hosted</text>
   <text x="24" y="60" class="sub">Output files are committed under fhir/. DK Core refers to everything by canonical URL; it does not carry these code systems itself.</text>
@@ -61,6 +61,17 @@
   <path class="arrow" d="M214 160 H246"/>
   <path class="arrow" d="M214 400 H246"/>
   <path class="arrow" d="M214 660 H246"/>
+  <rect class="src" x="24" y="720" width="190" height="80" rx="8"/>
+  <text x="38" y="746" class="b">NPU</text>
+  <text x="38" y="766" class="s">Sundhedsdatastyrelsen</text>
+  <text x="38" y="785" class="s">lab. properties and units</text>
+  <path class="arrow" d="M214 760 H506"/>
+  <text x="260" y="753" class="s">not generated here</text>
+  <rect class="base" x="510" y="720" width="440" height="80" rx="8"/>
+  <text x="524" y="746" class="b">NPU Terminology CodeSystem</text>
+  <text x="524" y="765" class="s">complete · 27,891 concepts · maintained outside this repo</text>
+  <text x="524" y="784" class="m">http://npu-terminology.org</text>
+  <path class="arrow" d="M950 760 H1006"/>
   <rect class="box" x="250" y="120" width="220" height="80" rx="8"/>
   <text x="264" y="146" class="b">icpc2_da_supplement.py</text>
   <text x="264" y="165" class="s">checks codes against the</text>
@@ -125,7 +136,7 @@
   <text x="1026" y="190" class="s">supplement: da labels, guidance</text>
   <text x="1026" y="262" class="b">icd10-da</text>
   <text x="1026" y="280" class="s">supplement: da designations</text>
-  <rect class="hn" x="1010" y="316" width="300" height="400" rx="10"/>
+  <rect class="hn" x="1010" y="316" width="300" height="500" rx="10"/>
   <text x="1026" y="334" class="tn">Nordic terminology server</text>
   <text x="1026" y="351" class="s">tx-nordics.fhir.org</text>
   <text x="1026" y="370" class="b">sks</text>
@@ -141,6 +152,9 @@
   <text x="1026" y="642" class="b">icpc2-icd10 (ConceptMap)</text>
   <text x="1026" y="660" class="s">Danish KiAP mapping</text>
   <text x="1026" y="678" class="s">ICPC-2 → ICD-10 and extensions</text>
+  <text x="1026" y="742" class="b">npu-terminology</text>
+  <text x="1026" y="760" class="s">standalone; laboratory properties and units</text>
+  <text x="1026" y="778" class="s">used by dk-core-NPUBasicObservation</text>
   <rect class="base" x="1430" y="120" width="316" height="80" rx="8"/>
   <text x="1444" y="146" class="b">ICPC-2 (WONCA), version 7.0</text>
   <text x="1444" y="165" class="s">complete, 744 codes · tx.fhir.org</text>
@@ -168,15 +182,16 @@
   <text x="1370" y="553" class="lab" text-anchor="middle">extends</text>
   <path class="arrowd" d="M1310 660 H1426"/>
   <text x="1370" y="653" class="lab" text-anchor="middle">differs from</text>
-  <rect class="info" x="24" y="740" width="1722" height="116" rx="8"/>
-  <text x="40" y="766" class="b">How DK Core uses them (by canonical URL)</text>
-  <text x="40" y="790" class="s">• dk-core-diagnosis-codes: ICD-10 + the Danish extensions, declares the icd10-da supplement</text>
-  <text x="40" y="810" class="s">• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement</text>
-  <text x="40" y="830" class="s">• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12</text>
-  <rect x="24" y="872" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>
-  <text x="44" y="881" class="s">generated, goes to FHIR/packages</text>
-  <rect x="250" y="872" width="14" height="10" rx="2" fill="none" stroke="#1a8a5a" stroke-width="1.6"/>
-  <text x="270" y="881" class="s">generated, goes to the Nordic terminology server</text>
-  <rect x="560" y="872" width="14" height="10" rx="2" fill="#f1f3f5" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="580" y="881" class="s">already exists, not generated here</text>
+  <rect class="info" x="24" y="840" width="1722" height="136" rx="8"/>
+  <text x="40" y="866" class="b">How DK Core uses them (by canonical URL)</text>
+  <text x="40" y="890" class="s">• dk-core-diagnosis-codes: ICD-10 + the Danish extensions, declares the icd10-da supplement</text>
+  <text x="40" y="910" class="s">• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement</text>
+  <text x="40" y="930" class="s">• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12</text>
+  <text x="40" y="950" class="s">• dk-core-NPUBasicObservation: NPU laboratory codes, hosted on the Nordic server</text>
+  <rect x="24" y="992" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>
+  <text x="44" y="1001" class="s">generated, goes to FHIR/packages</text>
+  <rect x="250" y="992" width="14" height="10" rx="2" fill="none" stroke="#1a8a5a" stroke-width="1.6"/>
+  <text x="270" y="1001" class="s">generated, goes to the Nordic terminology server</text>
+  <rect x="560" y="992" width="14" height="10" rx="2" fill="#f1f3f5" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="580" y="1001" class="s">already exists, not generated here</text>
 </svg>

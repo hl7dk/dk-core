@@ -35,10 +35,10 @@ def arrow(x1, x2, y, cls="arrow"):
 
 def build(full: bool) -> str:
     o = []
-    height = 956 if full else 900
+    height = 1056 if full else 1020
     o.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">{"dk-sks-terminology-automation" if full else "Danish terminology"}: what is generated and where it is hosted</title>
-  <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well.</desc>
+  <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well. The NPU laboratory terminology is also hosted on the Nordic terminology server, but is not generated here.</desc>
   <style>
     text {{ fill: #1f2933; font-size: 13px; }}
     .h {{ font-size: 20px; font-weight: 700; }}
@@ -110,6 +110,17 @@ def build(full: bool) -> str:
     o.append(arrow(SRC_X + SRC_W, GEN_X, 400))
     o.append(arrow(SRC_X + SRC_W, GEN_X, row_y(5) + 40))
 
+    # --- NPU (hosted on the Nordic server, not generated here) ---
+    ny = row_y(6)
+    src(ny, BOXH, "NPU", ["Sundhedsdatastyrelsen", "lab. properties and units"])
+    o.append(arrow(SRC_X + SRC_W, RES_X, ny + 40))
+    o.append(t(GEN_X + 10, ny + 33, "not generated here", "s"))
+    o.append(f'  <rect class="base" x="{RES_X}" y="{ny}" width="{RES_W}" height="{BOXH}" rx="8"/>')
+    o.append(t(RES_X + 14, ny + 26, "NPU Terminology CodeSystem", "b"))
+    o.append(t(RES_X + 14, ny + 45, "complete · 27,891 concepts · maintained outside this repo", "s"))
+    o.append(t(RES_X + 14, ny + 64, "http://npu-terminology.org", "m"))
+    o.append(arrow(RES_X + RES_W, HOST_X, ny + 40))
+
     # --- generators ---
     def gen(y, h, name, lines):
         o.append(f'  <rect class="box" x="{GEN_X}" y="{y}" width="{GEN_W}" height="{h}" rx="8"/>')
@@ -157,13 +168,14 @@ def build(full: bool) -> str:
     o.append(t(HOST_X + 16, 262, "icd10-da", "b"))
     o.append(t(HOST_X + 16, 280, "supplement: da designations", "s"))
 
-    o.append(f'  <rect class="hn" x="{HOST_X}" y="316" width="{HOST_W}" height="400" rx="10"/>')
+    o.append(f'  <rect class="hn" x="{HOST_X}" y="316" width="{HOST_W}" height="500" rx="10"/>')
     o.append(t(HOST_X + 16, 334, "Nordic terminology server", "tn"))
     o.append(t(HOST_X + 16, 351, "tx-nordics.fhir.org", "s"))
     host_rows = ((2, "sks", "standalone; non-diagnosis codes only", None, "OID 1.2.208.176.2.4"),
                  (3, "sks-diagnoses", "standalone, legacy D-hierarchy", "DA022 = ICD-10 A02.2", "OID 1.2.208.176.2.4.12"),
                  (4, "icd10-danish-extensions", "own system, adds codes to ICD-10", "keeps sksCode and baseCategory", None),
-                 (5, "icpc2-icd10 (ConceptMap)", "Danish KiAP mapping", "ICPC-2 → ICD-10 and extensions", None))
+                 (5, "icpc2-icd10 (ConceptMap)", "Danish KiAP mapping", "ICPC-2 → ICD-10 and extensions", None),
+                 (6, "npu-terminology", "standalone; laboratory properties and units", "used by dk-core-NPUBasicObservation", None))
     for i, name, l1, l2, oid in host_rows:
         y0 = row_y(i) + (50 if i == 2 else 22)
         o.append(t(HOST_X + 16, y0, name, "b"))
@@ -211,35 +223,38 @@ def build(full: bool) -> str:
 
     # --- bottom notes ---
     if full:
-        o.append(f'  <rect class="note" x="24" y="740" width="560" height="166" rx="8"/>')
-        o.append(t(40, 766, "Gap: no SKS → ICD-10 ConceptMap", "tw"))
-        o.append(t(40, 790, "SKS and ICD-10 are only linked through", "s"))
-        o.append(t(40, 808, "• sks-icd10-mapping.csv in sks-icd10-out/ (git-ignored)", "s"))
-        o.append(t(40, 826, "• the sksCode and baseCategory properties on the", "s"))
-        o.append(t(52, 844, "ICD-10 Danish extensions", "s"))
-        o.append(t(40, 868, "The ConceptMap that exists maps ICPC-2 → ICD-10 only.", "s"))
-        o.append(f'  <rect class="info" x="600" y="740" width="560" height="166" rx="8"/>')
-        o.append(t(616, 766, "Observed on the servers (Dec 2026)", "b"))
-        o.append(t(616, 790, "• tx.fhir.org: ICPC-2 7.0 complete (744 codes), ICD-10 present", "s"))
-        o.append(t(616, 808, "• Nordic: ICPC-2 is an empty stub (2.1.0, no concepts)", "s"))
-        o.append(t(616, 826, "• Nordic also holds older copies of icd10-da and icpc2E-DK", "s"))
-        o.append(t(628, 844, "(icpc2E-DK 3.7.0 has no concepts)", "s"))
-        o.append(t(616, 868, "Supplements must sit on the same server as their base system.", "s"))
-        o.append(f'  <rect class="info" x="1176" y="740" width="570" height="166" rx="8"/>')
-        o.append(t(1192, 766, "How DK Core uses them (by canonical URL)", "b"))
-        o.append(t(1192, 790, "• dk-core-diagnosis-codes: ICD-10 + extensions,", "s"))
-        o.append(t(1204, 808, "declares the icd10-da supplement", "s"))
-        o.append(t(1192, 826, "• dk-core-icpc2-codes: ICPC-2, declares icpc2E-DK", "s"))
-        o.append(t(1192, 844, "• Condition slice SKS-D: legacy codes in urn:oid:…2.4.12", "s"))
-        o.append(t(1192, 868, "• Danish displays only validate if the supplement is applied", "s"))
-        ly = 926
+        o.append(f'  <rect class="note" x="24" y="840" width="560" height="166" rx="8"/>')
+        o.append(t(40, 866, "Gap: no SKS → ICD-10 ConceptMap", "tw"))
+        o.append(t(40, 890, "SKS and ICD-10 are only linked through", "s"))
+        o.append(t(40, 908, "• sks-icd10-mapping.csv in sks-icd10-out/ (git-ignored)", "s"))
+        o.append(t(40, 926, "• the sksCode and baseCategory properties on the", "s"))
+        o.append(t(52, 944, "ICD-10 Danish extensions", "s"))
+        o.append(t(40, 968, "The ConceptMap that exists maps ICPC-2 → ICD-10 only.", "s"))
+        o.append(f'  <rect class="info" x="600" y="840" width="560" height="166" rx="8"/>')
+        o.append(t(616, 866, "Observed on the servers (Dec 2026)", "b"))
+        o.append(t(616, 890, "• tx.fhir.org: ICPC-2 7.0 complete (744 codes), ICD-10 present", "s"))
+        o.append(t(616, 908, "• Nordic: ICPC-2 is an empty stub (2.1.0, no concepts)", "s"))
+        o.append(t(616, 926, "• Nordic also holds older copies of icd10-da and icpc2E-DK", "s"))
+        o.append(t(628, 944, "(icpc2E-DK 3.7.0 has no concepts)", "s"))
+        o.append(t(616, 968, "Supplements must sit on the same server as their base system.", "s"))
+        o.append(t(616, 986, "• NPU: Nordic only (27,891 concepts), not on tx.fhir.org", "s"))
+        o.append(f'  <rect class="info" x="1176" y="840" width="570" height="166" rx="8"/>')
+        o.append(t(1192, 866, "How DK Core uses them (by canonical URL)", "b"))
+        o.append(t(1192, 890, "• dk-core-diagnosis-codes: ICD-10 + extensions,", "s"))
+        o.append(t(1204, 908, "declares the icd10-da supplement", "s"))
+        o.append(t(1192, 926, "• dk-core-icpc2-codes: ICPC-2, declares icpc2E-DK", "s"))
+        o.append(t(1192, 944, "• Condition slice SKS-D: legacy codes in urn:oid:…2.4.12", "s"))
+        o.append(t(1192, 968, "• Danish displays only validate if the supplement is applied", "s"))
+        o.append(t(1192, 986, "• dk-core-NPUBasicObservation: NPU codes, on the Nordic server", "s"))
+        ly = 1026
     else:
-        o.append(f'  <rect class="info" x="24" y="740" width="{W - 48}" height="116" rx="8"/>')
-        o.append(t(40, 766, "How DK Core uses them (by canonical URL)", "b"))
-        o.append(t(40, 790, "• dk-core-diagnosis-codes: ICD-10 + the Danish extensions, declares the icd10-da supplement", "s"))
-        o.append(t(40, 810, "• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement", "s"))
-        o.append(t(40, 830, "• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12", "s"))
-        ly = 872
+        o.append(f'  <rect class="info" x="24" y="840" width="{W - 48}" height="136" rx="8"/>')
+        o.append(t(40, 866, "How DK Core uses them (by canonical URL)", "b"))
+        o.append(t(40, 890, "• dk-core-diagnosis-codes: ICD-10 + the Danish extensions, declares the icd10-da supplement", "s"))
+        o.append(t(40, 910, "• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement", "s"))
+        o.append(t(40, 930, "• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12", "s"))
+        o.append(t(40, 950, "• dk-core-NPUBasicObservation: NPU laboratory codes, hosted on the Nordic server", "s"))
+        ly = 992
 
     # legend
     o.append(f'  <rect x="24" y="{ly}" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>')
