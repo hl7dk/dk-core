@@ -35,7 +35,7 @@ def arrow(x1, x2, y, cls="arrow"):
 
 def build(full: bool) -> str:
     o = []
-    height = 1056 if full else 1020
+    height = 1192 if full else 1172
     o.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" width="{W}" height="{height}" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">{"dk-sks-terminology-automation" if full else "Danish terminology"}: what is generated and where it is hosted</title>
   <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well. The NPU laboratory terminology is also hosted on the Nordic terminology server, but is not generated here.</desc>
@@ -84,7 +84,7 @@ def build(full: bool) -> str:
     o.append(t(SRC_X, 96, "SOURCE", "col"))
     o.append(t(GEN_X, 96, "GENERATOR (scripts/)", "col"))
     o.append(t(RES_X, 96, "RESOURCE (fhir/)", "col"))
-    o.append(t(HOST_X, 96, "HOSTED ON", "col"))
+    o.append(t(HOST_X, 96, "HOSTED ON (published manually)", "col"))
     o.append(t(BASE_X, 96, "ALREADY EXISTS (international)", "col"))
 
     def src(y, h, title_, lines):
@@ -104,7 +104,7 @@ def build(full: bool) -> str:
 
     # --- sources ---
     src(row_y(0), BOXH, "KiAP ICPC-2-DK", ["Access file (.accdb), v4.4", "Danish labels and guidance"])
-    src(340, 120, "SKScomplete.txt", ["Sundhedsdatastyrelsen,", "SKS download", "+ ICD-10 from tx.fhir.org"])
+    src(320, 160, "SKScomplete.txt", ["Sundhedsdatastyrelsen,", "SKS download", "+ ICD-10 from tx.fhir.org", "New release quarterly,", "live 1 Jan/Apr/Jul/Oct"])
     src(row_y(5), BOXH, "KiAP ICPC-2-DK", ["same Access file,", "forward conversion table"])
     o.append(arrow(SRC_X + SRC_W, GEN_X, row_y(0) + 40))
     o.append(arrow(SRC_X + SRC_W, GEN_X, 400))
@@ -115,6 +115,7 @@ def build(full: bool) -> str:
     src(ny, BOXH, "NPU", ["Sundhedsdatastyrelsen", "lab. properties and units"])
     o.append(arrow(SRC_X + SRC_W, RES_X, ny + 40))
     o.append(t(GEN_X + 10, ny + 33, "not generated here", "s"))
+    o.append(t(GEN_X + 10, ny + 57, "release cycle: not tracked here", "lab"))
     o.append(f'  <rect class="base" x="{RES_X}" y="{ny}" width="{RES_W}" height="{BOXH}" rx="8"/>')
     o.append(t(RES_X + 14, ny + 26, "NPU Terminology CodeSystem", "b"))
     o.append(t(RES_X + 14, ny + 45, "complete · 27,891 concepts · maintained outside this repo", "s"))
@@ -130,6 +131,8 @@ def build(full: bool) -> str:
 
     gen(row_y(0), BOXH, "icpc2_da_supplement.py", ["checks codes against the", "base ICPC-2 on tx.fhir.org"])
     gen(row_y(5), BOXH, "icpc2_icd10_conceptmap.py", ["compares with the base", "ICPC-2 mapping and reports"])
+    for i in (0, 5):
+        o.append(t(GEN_X + 14, row_y(i) + BOXH + 14, "checked weekly, PR on change", "lab"))
     gy = row_y(1)
     o.append(f'  <rect class="box" x="{GEN_X}" y="{gy}" width="{GEN_W}" height="380" rx="8"/>')
     o.append(t(GEN_X + 14, gy + 30, "sks_icd10_diff.py", "b"))
@@ -144,6 +147,9 @@ def build(full: bool) -> str:
         o.append(t(GEN_X + 26, yy + 20, b, "s"))
     o.append(t(GEN_X + 14, gy + 278, "Also writes the mapping CSV", "s"))
     o.append(t(GEN_X + 14, gy + 296, "(git-ignored, not FHIR)", "s"))
+    o.append(t(GEN_X + 14, gy + 330, "Scheduled quarterly, on the", "lab"))
+    o.append(t(GEN_X + 14, gy + 346, "1st of Jan/Apr/Jul/Oct and", "lab"))
+    o.append(t(GEN_X + 14, gy + 362, "the 18th of Mar/Jun/Sep/Dec", "lab"))
 
     # --- resources ---
     res(0, "rp", "CodeSystem-icpc2E-DK.json", "supplement · 686 concepts · da labels + guidance",
@@ -246,7 +252,8 @@ def build(full: bool) -> str:
         o.append(t(1192, 944, "• Condition slice SKS-D: legacy codes in urn:oid:…2.4.12", "s"))
         o.append(t(1192, 968, "• Danish displays only validate if the supplement is applied", "s"))
         o.append(t(1192, 986, "• dk-core-NPUBasicObservation: NPU codes, on the Nordic server", "s"))
-        ly = 1026
+        uy = 1022
+        ly = 1164
     else:
         o.append(f'  <rect class="info" x="24" y="840" width="{W - 48}" height="136" rx="8"/>')
         o.append(t(40, 866, "How DK Core uses them (by canonical URL)", "b"))
@@ -254,7 +261,20 @@ def build(full: bool) -> str:
         o.append(t(40, 910, "• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement", "s"))
         o.append(t(40, 930, "• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12", "s"))
         o.append(t(40, 950, "• dk-core-NPUBasicObservation: NPU laboratory codes, hosted on the Nordic server", "s"))
-        ly = 992
+        uy = 992
+        ly = 1144
+
+    # update frequency
+    o.append(f'  <rect class="info" x="24" y="{uy}" width="{W - 48}" height="126" rx="8"/>')
+    o.append(t(40, uy + 26, "How often it is updated", "b"))
+    o.append(t(40, uy + 50, "• SKS, SKS diagnoses, ICD-10 Danish designations and extensions: quarterly. "
+                            "The authority announces about the 17th of the month before; the new version is live "
+                            "on 1 Jan / Apr / Jul / Oct.", "s"))
+    o.append(t(40, uy + 70, "• ICPC-2 Danish supplement and ICPC-2 to ICD-10 ConceptMap: whenever KiAP releases a new "
+                            "Access file (v4.4 is from 29 June 2026). The release page is checked every week.", "s"))
+    o.append(t(40, uy + 90, "• NPU: separate release cycle, maintained by Sundhedsdatastyrelsen. "
+                            "The international ICD-10 (2019) and ICPC-2 (7.0) do not change with these.", "s"))
+    o.append(t(40, uy + 110, "• A new version reaches the servers only after a reviewed pull request and a manual publish.", "s"))
 
     # legend
     o.append(f'  <rect x="24" y="{ly}" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>')

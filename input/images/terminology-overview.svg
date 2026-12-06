@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 1020" width="1770" height="1020" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 1172" width="1770" height="1172" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">Danish terminology: what is generated and where it is hosted</title>
   <desc id="d">Sources feed three generator scripts. They produce six resources. Two Danish supplements for ICD-10 and ICPC-2 go to FHIR/packages and are served by tx.fhir.org, where the international ICD-10 and ICPC-2 already exist. Four resources (SKS, SKS diagnoses, ICD-10 Danish extensions and a Danish ICPC-2 to ICD-10 ConceptMap) go to the Nordic terminology server. The international WONCA ICPC-2 to ICD-10 ConceptMap already exists as well. The NPU laboratory terminology is also hosted on the Nordic terminology server, but is not generated here.</desc>
   <style>
@@ -36,24 +36,26 @@
     </marker>
   </defs>
 
-  <rect width="1770" height="1020" fill="#ffffff"/>
+  <rect width="1770" height="1172" fill="#ffffff"/>
 
   <text x="24" y="38" class="h">Danish terminology: what is generated, and where it is hosted</text>
   <text x="24" y="60" class="sub">Output files are committed under fhir/. DK Core refers to everything by canonical URL; it does not carry these code systems itself.</text>
   <text x="24" y="96" class="col">SOURCE</text>
   <text x="250" y="96" class="col">GENERATOR (scripts/)</text>
   <text x="510" y="96" class="col">RESOURCE (fhir/)</text>
-  <text x="1010" y="96" class="col">HOSTED ON</text>
+  <text x="1010" y="96" class="col">HOSTED ON (published manually)</text>
   <text x="1430" y="96" class="col">ALREADY EXISTS (international)</text>
   <rect class="src" x="24" y="120" width="190" height="80" rx="8"/>
   <text x="38" y="146" class="b">KiAP ICPC-2-DK</text>
   <text x="38" y="166" class="s">Access file (.accdb), v4.4</text>
   <text x="38" y="185" class="s">Danish labels and guidance</text>
-  <rect class="src" x="24" y="340" width="190" height="120" rx="8"/>
-  <text x="38" y="366" class="b">SKScomplete.txt</text>
-  <text x="38" y="386" class="s">Sundhedsdatastyrelsen,</text>
-  <text x="38" y="405" class="s">SKS download</text>
-  <text x="38" y="424" class="s">+ ICD-10 from tx.fhir.org</text>
+  <rect class="src" x="24" y="320" width="190" height="160" rx="8"/>
+  <text x="38" y="346" class="b">SKScomplete.txt</text>
+  <text x="38" y="366" class="s">Sundhedsdatastyrelsen,</text>
+  <text x="38" y="385" class="s">SKS download</text>
+  <text x="38" y="404" class="s">+ ICD-10 from tx.fhir.org</text>
+  <text x="38" y="423" class="s">New release quarterly,</text>
+  <text x="38" y="442" class="s">live 1 Jan/Apr/Jul/Oct</text>
   <rect class="src" x="24" y="620" width="190" height="80" rx="8"/>
   <text x="38" y="646" class="b">KiAP ICPC-2-DK</text>
   <text x="38" y="666" class="s">same Access file,</text>
@@ -67,6 +69,7 @@
   <text x="38" y="785" class="s">lab. properties and units</text>
   <path class="arrow" d="M214 760 H506"/>
   <text x="260" y="753" class="s">not generated here</text>
+  <text x="260" y="777" class="lab">release cycle: not tracked here</text>
   <rect class="base" x="510" y="720" width="440" height="80" rx="8"/>
   <text x="524" y="746" class="b">NPU Terminology CodeSystem</text>
   <text x="524" y="765" class="s">complete · 27,891 concepts · maintained outside this repo</text>
@@ -80,6 +83,8 @@
   <text x="264" y="646" class="b">icpc2_icd10_conceptmap.py</text>
   <text x="264" y="665" class="s">compares with the base</text>
   <text x="264" y="684" class="s">ICPC-2 mapping and reports</text>
+  <text x="264" y="214" class="lab">checked weekly, PR on change</text>
+  <text x="264" y="714" class="lab">checked weekly, PR on change</text>
   <rect class="box" x="250" y="220" width="220" height="380" rx="8"/>
   <text x="264" y="250" class="b">sks_icd10_diff.py</text>
   <text x="264" y="272" class="s">splits SKS into:</text>
@@ -93,6 +98,9 @@
   <text x="276" y="456" class="s">→ ICD-10 Danish extensions</text>
   <text x="264" y="498" class="s">Also writes the mapping CSV</text>
   <text x="264" y="516" class="s">(git-ignored, not FHIR)</text>
+  <text x="264" y="550" class="lab">Scheduled quarterly, on the</text>
+  <text x="264" y="566" class="lab">1st of Jan/Apr/Jul/Oct and</text>
+  <text x="264" y="582" class="lab">the 18th of Mar/Jun/Sep/Dec</text>
   <rect class="rp" x="510" y="120" width="440" height="80" rx="8"/>
   <text x="524" y="146" class="b">CodeSystem-icpc2E-DK.json</text>
   <text x="524" y="165" class="s">supplement · 686 concepts · da labels + guidance</text>
@@ -188,10 +196,16 @@
   <text x="40" y="910" class="s">• dk-core-icpc2-codes: ICPC-2, declares the icpc2E-DK supplement</text>
   <text x="40" y="930" class="s">• Condition slice SKS-D: legacy diagnosis codes in urn:oid:1.2.208.176.2.4.12</text>
   <text x="40" y="950" class="s">• dk-core-NPUBasicObservation: NPU laboratory codes, hosted on the Nordic server</text>
-  <rect x="24" y="992" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>
-  <text x="44" y="1001" class="s">generated, goes to FHIR/packages</text>
-  <rect x="250" y="992" width="14" height="10" rx="2" fill="none" stroke="#1a8a5a" stroke-width="1.6"/>
-  <text x="270" y="1001" class="s">generated, goes to the Nordic terminology server</text>
-  <rect x="560" y="992" width="14" height="10" rx="2" fill="#f1f3f5" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="580" y="1001" class="s">already exists, not generated here</text>
+  <rect class="info" x="24" y="992" width="1722" height="126" rx="8"/>
+  <text x="40" y="1018" class="b">How often it is updated</text>
+  <text x="40" y="1042" class="s">• SKS, SKS diagnoses, ICD-10 Danish designations and extensions: quarterly. The authority announces about the 17th of the month before; the new version is live on 1 Jan / Apr / Jul / Oct.</text>
+  <text x="40" y="1062" class="s">• ICPC-2 Danish supplement and ICPC-2 to ICD-10 ConceptMap: whenever KiAP releases a new Access file (v4.4 is from 29 June 2026). The release page is checked every week.</text>
+  <text x="40" y="1082" class="s">• NPU: separate release cycle, maintained by Sundhedsdatastyrelsen. The international ICD-10 (2019) and ICPC-2 (7.0) do not change with these.</text>
+  <text x="40" y="1102" class="s">• A new version reaches the servers only after a reviewed pull request and a manual publish.</text>
+  <rect x="24" y="1144" width="14" height="10" rx="2" fill="none" stroke="#1a6fd4" stroke-width="1.6"/>
+  <text x="44" y="1153" class="s">generated, goes to FHIR/packages</text>
+  <rect x="250" y="1144" width="14" height="10" rx="2" fill="none" stroke="#1a8a5a" stroke-width="1.6"/>
+  <text x="270" y="1153" class="s">generated, goes to the Nordic terminology server</text>
+  <rect x="560" y="1144" width="14" height="10" rx="2" fill="#f1f3f5" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="580" y="1153" class="s">already exists, not generated here</text>
 </svg>
