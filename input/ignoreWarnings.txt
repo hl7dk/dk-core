@@ -51,7 +51,7 @@ INFORMATION: Bundle/ContinuaBundleWithDevice: Bundle.entry[6].resource/*Observat
 # The dk-ig-template adds the path-image-source parameter, which is only in the ig-parameters code system from tools 1.3.1.
 # The publisher still validates against ig-parameters 1.3.0. Remove these when the publisher bundles tools >= 1.3.1.
 %The System URI could not be determined for the code 'path-image-source' in the ValueSet%
-%The value provided ('path-image-source') was not found in the value set%
+%The value provided ('path-image-source') is not in the value set%
 
 # DK-86 (Region Østdanmark, new CPR region code) is not yet in ISO 3166-2, so the terminology server rejects it.
 # Remove when ISO 3166-2 (and the terminology server) include DK-86.
