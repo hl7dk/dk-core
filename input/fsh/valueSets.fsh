@@ -973,10 +973,21 @@ Title: "DK Core Diagnosis Codes"
 Description: "Diagnosis codes usable in Denmark: international ICD-10 together with the Danish SKS-specific deviations and extensions to ICD-10 (codes that are not part of plain ICD-10). Excludes the non-codable ICD-10 grouping concepts (chapters and blocks)."
 * ^status = #active
 * ^experimental = false
+* include codes from valueset DkCoreIcd10Codes
+* include codes from system $icd10-danish-extensions
+// The Danish ICD-10 supplement is declared on DkCoreIcd10Codes, not here: it only applies to ICD-10, and a
+// required supplement declared on a value set that also includes the extensions code system makes the
+// IG Publisher report "Required supplement not found" for the extension codes.
+
+ValueSet: DkCoreIcd10Codes
+Id: dk-core-icd10-codes
+Title: "DK Core ICD-10 Codes"
+Description: "Codable international ICD-10 codes (chapters and blocks excluded), with the Danish designation supplement applied. Used by DK Core Diagnosis Codes."
+* ^status = #active
+* ^experimental = false
 * include codes from system $icd10
 * exclude codes from system $icd10 where kind = #chapter
 * exclude codes from system $icd10 where kind = #block
-* include codes from system $icd10-danish-extensions
 // Declare the Danish ICD-10 designation supplement so expansions render Danish text
 * ^extension[0].url = $vs-supplement
 * ^extension[0].valueCanonical = $icd10-da
