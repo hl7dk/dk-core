@@ -1,0 +1,1 @@
+Some of the SNOMED codes in this ValueSet has been inactivated by SNOMED International. However, the Danish SOR still uses these codes and as such they must be considered active in a Danish context. 
