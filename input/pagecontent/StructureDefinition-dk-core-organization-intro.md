@@ -12,7 +12,11 @@ Please notice, that an organization shall always have at least one identifier. S
 
 #### Representing a general practitioner
 
-When using the Danish Core Organization profile for representing a general practitioner, it is recommended to use both a [SOR identifier](https://hl7.dk/fhir/core/StructureDefinition-dk-core-organization-definitions.html#Organization.identifier:SOR-ID) and an [ydernummer identifier](https://hl7.dk/fhir/core/StructureDefinition-dk-core-organization-definitions.html#Organization.identifier:Ydernummer.id). It is recommended that the SOR identifier is on the ‘sundhedsinstitution’ level from the SOR hierarchy. The same SOR identifier can be used for multiple Organization instances of different general practitioner’s practices, and therefore the ydernummer identifier will be the unique identifier for a Danish GP. 
+When using the Danish Core Organization profile for representing a general practitioner, it is recommended to use both a [SOR identifier](https://hl7.dk/fhir/core/StructureDefinition-dk-core-organization-definitions.html#Organization.identifier:SOR-ID) and an [ydernummer identifier](https://hl7.dk/fhir/core/StructureDefinition-dk-core-organization-definitions.html#Organization.identifier:Ydernummer.id). 
+Registration practices for general practitioners in SOR vary. In some cases, multiple physicians working at the same clinic are registered using the same provider number (ydernummer).
+In FHIR, a shared provider number is interpreted as belonging to the clinic rather than to the individual physicians, even if this does not reflect how the information is registered in SOR.
+Therefore, when a single provider number is shared by multiple physicians, it is recommended to reference the SOR identifier of the clinic rather than the identifiers of the individual physicians.
+ 
 
 #### GLN (EAN) numbers
 The Global Location Number (GLN, [DA] EAN-nummer / lokationsnummer) is not an identifier of the Organization, since the same GLN may be used for several entities in Danish healthcare (e.g. in SOR). It is instead carried as an identifier on the [DkCoreEndpoint](StructureDefinition-dk-core-endpoint.html) resource, which references the Organization through `Endpoint.managingOrganization`.
