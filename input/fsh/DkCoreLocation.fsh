@@ -33,5 +33,5 @@ Usage: #example
 * telecom.system = #phone
 * telecom.value = "+4523292329"
 * physicalType = http://terminology.hl7.org/CodeSystem/location-physical-type#ro "Room"
-* managingOrganization = Reference(Organization/CenterForDiabetesTeamKvalitet)
+* managingOrganization = Reference(Organization/8510eec9-180b-4e9c-95b6-02fad9f853d3)
 * partOf = Reference(Location/ambulance)

@@ -64,7 +64,7 @@ Usage: #example
 * result[0] = Reference(ElseINR)
 * result[+] = Reference(ElseKalium)
 * result[+] = Reference(ElseNatrium)
-* performer = Reference(KliniskBiokemiHBY)
+* performer = Reference(KliniskBiokemiAalborg)
 * effectiveDateTime = "2023-09-15T10:00:00.000Z"
 
 Instance: ElseINR
@@ -79,7 +79,7 @@ Usage: #example
 * valueQuantity.value = 1.00
 * valueQuantity.code = #1
 * valueQuantity.system = $ucum
-* performer = Reference(KliniskBiokemiHBY)
+* performer = Reference(KliniskBiokemiAalborg)
 
 Instance: ElseKalium
 InstanceOf: DkCoreObservation
@@ -93,7 +93,7 @@ Usage: #example
 * valueQuantity.value = 3.0
 * valueQuantity.code = #mmol/L
 * valueQuantity.system = $ucum
-* performer = Reference(KliniskBiokemiHBY)
+* performer = Reference(KliniskBiokemiAalborg)
 
 Instance: ElseNatrium
 InstanceOf: DkCoreObservation
@@ -107,4 +107,4 @@ Usage: #example
 * valueQuantity.value = 150
 * valueQuantity.code = #mmol/L
 * valueQuantity.system = $ucum
-* performer = Reference(KliniskBiokemiHBY)
+* performer = Reference(KliniskBiokemiAalborg)

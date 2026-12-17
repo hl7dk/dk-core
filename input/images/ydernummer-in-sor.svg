@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1494" width="1060" height="1494" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Where a ydernummer and a location number can be present in SOR</title>
+  <desc id="d">SOR is a tree of Institutionsejer (IE), Sundhedsinstitution (SI) and Organisatorisk enhed (OE). A ydernummer is only ever registered on OE units, never on the IE or SI above them. A location number (lokationsnummer) can be registered on an IE, SI or OE and is inherited by the units below. Six shapes are shown: one practitioner with one ydernummer below a clinic with a location number; one ydernummer shared by several sibling OEs, with the location number registered on the IE; different ydernummer values on sibling OEs, where some siblings may have none; an OE that is itself the practice and holds both numbers; an OE nested below administrative OEs that holds its own location number; and the same ydernummer registered below several SIs of the same owner, each with its own location number.</desc>
+  <style>
+    text { fill: #1f2933; font-size: 12px; }
+    .b { font-weight: 700; }
+    .ph { font-size: 14px; font-weight: 700; }
+    .cap { font-size: 11.5px; fill: #3d4852; }
+    .foot { font-size: 11px; fill: #5b6770; }
+    .leg { font-size: 12px; }
+    .s { font-size: 10.5px; fill: #3d4852; }
+    .tag { font-size: 10px; font-weight: 700; fill: #5b6770; letter-spacing: .04em; }
+    .panel { fill: #ffffff; stroke: #c3ccd4; stroke-width: 1.2; }
+    .ie { fill: #e9ecef; stroke: #8a96a1; stroke-width: 1.2; }
+    .si { fill: #e6f0fc; stroke: #1a6fd4; stroke-width: 1.4; }
+    .oe { fill: #ffffff; stroke: #8a96a1; stroke-width: 1.2; }
+    .oey { fill: #fff1cc; stroke: #b36b00; stroke-width: 2; }
+    .badge { fill: #b36b00; }
+    .badget { fill: #ffffff; font-size: 10px; font-weight: 700; }
+    .lokown { fill: #0f6b63; }
+    .lokinh { fill: #ffffff; stroke: #0f6b63; stroke-width: 1.4; stroke-dasharray: 3 2; }
+    .lokinht { fill: #0f6b63; font-size: 10px; font-weight: 700; }
+    .edge { fill: none; stroke: #8a96a1; stroke-width: 1.4; }
+    .num { fill: #1a6fd4; }
+    .numt { fill: #ffffff; font-size: 13px; font-weight: 700; }
+  </style>
+  <rect x="20" y="16" width="30" height="16" rx="4" class="ie"/>
+  <text x="58" y="28" class="leg" text-anchor="start">IE  owner</text>
+  <rect x="140" y="16" width="30" height="16" rx="4" class="si"/>
+  <text x="178" y="28" class="leg" text-anchor="start">SI  institution / clinic</text>
+  <rect x="330" y="16" width="30" height="16" rx="4" class="oe"/>
+  <text x="368" y="28" class="leg" text-anchor="start">OE  unit, no ydernummer</text>
+  <rect x="520" y="16" width="30" height="16" rx="4" class="oey"/>
+  <text x="558" y="28" class="leg" text-anchor="start">OE  unit carrying a ydernummer</text>
+  <rect x="20" y="42" width="30" height="16" rx="8" class="badge"/>
+  <text x="58" y="54" class="leg" text-anchor="start">ydernummer</text>
+  <rect x="140" y="42" width="30" height="16" rx="8" class="lokown"/>
+  <text x="178" y="54" class="leg" text-anchor="start">lok.nr., registered on this unit (egen)</text>
+  <rect x="390" y="42" width="30" height="16" rx="8" class="lokinh"/>
+  <text x="428" y="54" class="leg" text-anchor="start">lok.nr., inherited from a unit above (nedarvet)</text>
+  <rect x="20" y="78" width="500" height="398" rx="10" class="panel"/>
+  <circle cx="44" cy="102" r="12" class="num"/>
+  <text x="44" y="107" class="numt" text-anchor="middle">1</text>
+  <text x="66" y="107" class="ph" text-anchor="start">One practitioner, one ydernummer</text>
+  <rect x="165.0" y="124" width="210" height="76" rx="6" class="ie"/>
+  <text x="173.0" y="140" class="tag" text-anchor="start">IE</text>
+  <text x="276.0" y="141" class="b" text-anchor="middle">Practice owner</text>
+  <path d="M270.0,200 V213.0 H270.0 V226" class="edge"/>
+  <rect x="155.0" y="226" width="230" height="76" rx="6" class="si"/>
+  <text x="163.0" y="242" class="tag" text-anchor="start">SI</text>
+  <text x="276.0" y="243" class="b" text-anchor="middle">Clinic</text>
+  <text x="276.0" y="257" class="s" text-anchor="middle">almen lægepraksis</text>
+  <rect x="211.0" y="283" width="118" height="16" rx="8" class="lokown"/>
+  <text x="270.0" y="295" class="badget" text-anchor="middle">lok. 5790001000001</text>
+  <path d="M270.0,302 V315.0 H270.0 V328" class="edge"/>
+  <rect x="185.0" y="328" width="170" height="76" rx="6" class="oey"/>
+  <text x="193.0" y="344" class="tag" text-anchor="start">OE</text>
+  <text x="276.0" y="345" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="214.0" y="385" width="112" height="16" rx="8" class="badge"/>
+  <text x="270.0" y="397" class="badget" text-anchor="middle">ydernr. 012345</text>
+  <rect x="211.0" y="366" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="270.0" y="378" class="lokinht" text-anchor="middle">lok. 5790001000001</text>
+  <text x="36" y="436" class="cap" text-anchor="start">Illustrative. Most common shape: 7,005 of the 9,291 SIs that have a</text>
+  <text x="36" y="450" class="cap" text-anchor="start">ydernummer below them. The SI has no ydernummer of its own, and here the</text>
+  <text x="36" y="464" class="cap" text-anchor="start">location number is registered on the SI.</text>
+  <rect x="540" y="78" width="500" height="398" rx="10" class="panel"/>
+  <circle cx="564" cy="102" r="12" class="num"/>
+  <text x="564" y="107" class="numt" text-anchor="middle">2</text>
+  <text x="586" y="107" class="ph" text-anchor="start">One ydernummer shared by sibling OEs</text>
+  <rect x="665.0" y="124" width="250" height="76" rx="6" class="ie"/>
+  <text x="673.0" y="140" class="tag" text-anchor="start">IE</text>
+  <text x="796.0" y="141" class="b" text-anchor="middle">Lægerne Hasseris Bymidte I/S</text>
+  <rect x="731.0" y="181" width="118" height="16" rx="8" class="lokown"/>
+  <text x="790.0" y="193" class="badget" text-anchor="middle">lok. 5790000141715</text>
+  <path d="M790.0,200 V213.0 H790.0 V226" class="edge"/>
+  <rect x="655.0" y="226" width="270" height="76" rx="6" class="si"/>
+  <text x="663.0" y="242" class="tag" text-anchor="start">SI</text>
+  <text x="796.0" y="243" class="b" text-anchor="middle">Lægerne Hasseris Bymidte</text>
+  <text x="796.0" y="257" class="s" text-anchor="middle">SOR 61741000016007 · almen lægepraksis</text>
+  <rect x="731.0" y="283" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="790.0" y="295" class="lokinht" text-anchor="middle">lok. 5790000141715</text>
+  <path d="M790.0,302 V315.0 H636.0 V328" class="edge"/>
+  <rect x="566.0" y="328" width="140" height="76" rx="6" class="oey"/>
+  <text x="574.0" y="344" class="tag" text-anchor="start">OE</text>
+  <text x="642.0" y="345" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="580.0" y="385" width="112" height="16" rx="8" class="badge"/>
+  <text x="636.0" y="397" class="badget" text-anchor="middle">ydernr. 077410</text>
+  <rect x="577.0" y="366" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="636.0" y="378" class="lokinht" text-anchor="middle">lok. 5790000141715</text>
+  <path d="M790.0,302 V315.0 H790.0 V328" class="edge"/>
+  <rect x="720.0" y="328" width="140" height="76" rx="6" class="oey"/>
+  <text x="728.0" y="344" class="tag" text-anchor="start">OE</text>
+  <text x="796.0" y="345" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="734.0" y="385" width="112" height="16" rx="8" class="badge"/>
+  <text x="790.0" y="397" class="badget" text-anchor="middle">ydernr. 077410</text>
+  <rect x="731.0" y="366" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="790.0" y="378" class="lokinht" text-anchor="middle">lok. 5790000141715</text>
+  <path d="M790.0,302 V315.0 H944.0 V328" class="edge"/>
+  <rect x="874.0" y="328" width="140" height="76" rx="6" class="oey"/>
+  <text x="882.0" y="344" class="tag" text-anchor="start">OE</text>
+  <text x="950.0" y="345" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="888.0" y="385" width="112" height="16" rx="8" class="badge"/>
+  <text x="944.0" y="397" class="badget" text-anchor="middle">ydernr. 077410</text>
+  <rect x="885.0" y="366" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="944.0" y="378" class="lokinht" text-anchor="middle">lok. 5790000141715</text>
+  <text x="556" y="436" class="cap" text-anchor="start">Real SOR example (the clinic behind the IG example). 4 OEs share 077410.</text>
+  <text x="556" y="450" class="cap" text-anchor="start">Here the location number is registered on the IE and inherited all the way</text>
+  <text x="556" y="464" class="cap" text-anchor="start">down. 1,702 SIs look like this. The SI is the natural FHIR Organization.</text>
+  <rect x="20" y="496" width="500" height="398" rx="10" class="panel"/>
+  <circle cx="44" cy="520" r="12" class="num"/>
+  <text x="44" y="525" class="numt" text-anchor="middle">3</text>
+  <text x="66" y="525" class="ph" text-anchor="start">Different ydernummer on each sibling OE</text>
+  <rect x="165.0" y="542" width="210" height="76" rx="6" class="ie"/>
+  <text x="173.0" y="558" class="tag" text-anchor="start">IE</text>
+  <text x="276.0" y="559" class="b" text-anchor="middle">Clinic owner</text>
+  <path d="M270.0,618 V631.0 H270.0 V644" class="edge"/>
+  <rect x="155.0" y="644" width="230" height="76" rx="6" class="si"/>
+  <text x="163.0" y="660" class="tag" text-anchor="start">SI</text>
+  <text x="276.0" y="661" class="b" text-anchor="middle">Clinic</text>
+  <rect x="211.0" y="701" width="118" height="16" rx="8" class="lokown"/>
+  <text x="270.0" y="713" class="badget" text-anchor="middle">lok. 5790001000002</text>
+  <path d="M270.0,720 V733.0 H106.0 V746" class="edge"/>
+  <rect x="31.0" y="746" width="150" height="76" rx="6" class="oey"/>
+  <text x="39.0" y="762" class="tag" text-anchor="start">OE</text>
+  <text x="112.0" y="763" class="b" text-anchor="middle">Practitioner A</text>
+  <rect x="50.0" y="803" width="112" height="16" rx="8" class="badge"/>
+  <text x="106.0" y="815" class="badget" text-anchor="middle">ydernr. 012345</text>
+  <rect x="47.0" y="784" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="106.0" y="796" class="lokinht" text-anchor="middle">lok. 5790001000002</text>
+  <path d="M270.0,720 V733.0 H270.0 V746" class="edge"/>
+  <rect x="195.0" y="746" width="150" height="76" rx="6" class="oey"/>
+  <text x="203.0" y="762" class="tag" text-anchor="start">OE</text>
+  <text x="276.0" y="763" class="b" text-anchor="middle">Practitioner B</text>
+  <rect x="214.0" y="803" width="112" height="16" rx="8" class="badge"/>
+  <text x="270.0" y="815" class="badget" text-anchor="middle">ydernr. 012346</text>
+  <rect x="211.0" y="784" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="270.0" y="796" class="lokinht" text-anchor="middle">lok. 5790001000002</text>
+  <path d="M270.0,720 V733.0 H434.0 V746" class="edge"/>
+  <rect x="359.0" y="746" width="150" height="76" rx="6" class="oe"/>
+  <text x="367.0" y="762" class="tag" text-anchor="start">OE</text>
+  <text x="440.0" y="763" class="b" text-anchor="middle">Practitioner C</text>
+  <text x="440.0" y="777" class="s" text-anchor="middle">no ydernummer</text>
+  <rect x="375.0" y="803" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="434.0" y="815" class="lokinht" text-anchor="middle">lok. 5790001000002</text>
+  <text x="36" y="854" class="cap" text-anchor="start">Illustrative. 584 SIs have sibling OEs with different ydernummer values.</text>
+  <text x="36" y="868" class="cap" text-anchor="start">Siblings need not all carry one: 560 parent units have both OEs with and</text>
+  <text x="36" y="882" class="cap" text-anchor="start">without a ydernummer. All siblings inherit the same location number.</text>
+  <rect x="540" y="496" width="500" height="398" rx="10" class="panel"/>
+  <circle cx="564" cy="520" r="12" class="num"/>
+  <text x="564" y="525" class="numt" text-anchor="middle">4</text>
+  <text x="586" y="525" class="ph" text-anchor="start">The OE is itself the practice</text>
+  <rect x="685.0" y="542" width="210" height="76" rx="6" class="ie"/>
+  <text x="693.0" y="558" class="tag" text-anchor="start">IE</text>
+  <text x="796.0" y="559" class="b" text-anchor="middle">Region Midtjylland</text>
+  <path d="M790.0,618 V631.0 H790.0 V644" class="edge"/>
+  <rect x="640.0" y="644" width="300" height="76" rx="6" class="si"/>
+  <text x="648.0" y="660" class="tag" text-anchor="start">SI</text>
+  <text x="796.0" y="661" class="b" text-anchor="middle">Regionsklinikker i Region Midtjylland</text>
+  <text x="796.0" y="675" class="s" text-anchor="middle">anden sundhedsinstitution</text>
+  <path d="M790.0,720 V733.0 H790.0 V746" class="edge"/>
+  <rect x="675.0" y="746" width="230" height="76" rx="6" class="oey"/>
+  <text x="683.0" y="762" class="tag" text-anchor="start">OE</text>
+  <text x="796.0" y="763" class="b" text-anchor="middle">Regionsklinikken Skive</text>
+  <text x="796.0" y="777" class="s" text-anchor="middle">almen lægepraksis</text>
+  <rect x="734.0" y="803" width="112" height="16" rx="8" class="badge"/>
+  <text x="790.0" y="815" class="badget" text-anchor="middle">ydernr. 060208</text>
+  <rect x="731.0" y="784" width="118" height="16" rx="8" class="lokown"/>
+  <text x="790.0" y="796" class="badget" text-anchor="middle">lok. 5790002757792</text>
+  <text x="556" y="854" class="cap" text-anchor="start">Real SOR example. No practitioner level: the clinic is an OE. The ydernummer</text>
+  <text x="556" y="868" class="cap" text-anchor="start">and the location number are both registered on that OE, and no unit above</text>
+  <text x="556" y="882" class="cap" text-anchor="start">it has a location number.</text>
+  <rect x="20" y="914" width="500" height="500" rx="10" class="panel"/>
+  <circle cx="44" cy="938" r="12" class="num"/>
+  <text x="44" y="943" class="numt" text-anchor="middle">5</text>
+  <text x="66" y="943" class="ph" text-anchor="start">Deep below administrative OEs</text>
+  <rect x="120.0" y="960" width="300" height="76" rx="6" class="si"/>
+  <text x="128.0" y="976" class="tag" text-anchor="start">SI</text>
+  <text x="276.0" y="977" class="b" text-anchor="middle">Sundheds- og Omsorgsforvaltningen</text>
+  <text x="276.0" y="991" class="s" text-anchor="middle">SI below Københavns Kommune (IE)</text>
+  <path d="M270.0,1036 V1049.0 H270.0 V1062" class="edge"/>
+  <rect x="160.0" y="1062" width="220" height="76" rx="6" class="oe"/>
+  <text x="168.0" y="1078" class="tag" text-anchor="start">OE</text>
+  <text x="276.0" y="1079" class="b" text-anchor="middle">Center for Sundhed</text>
+  <text x="276.0" y="1093" class="s" text-anchor="middle">administrativ enhed</text>
+  <path d="M270.0,1138 V1151.0 H270.0 V1164" class="edge"/>
+  <rect x="120.0" y="1164" width="300" height="76" rx="6" class="oe"/>
+  <text x="128.0" y="1180" class="tag" text-anchor="start">OE</text>
+  <text x="276.0" y="1181" class="b" text-anchor="middle">Center for Sundhed og Rehabilitering 1</text>
+  <text x="276.0" y="1195" class="s" text-anchor="middle">administrativ enhed</text>
+  <path d="M270.0,1240 V1253.0 H270.0 V1266" class="edge"/>
+  <rect x="155.0" y="1266" width="230" height="76" rx="6" class="oey"/>
+  <text x="163.0" y="1282" class="tag" text-anchor="start">OE</text>
+  <text x="276.0" y="1283" class="b" text-anchor="middle">Voksentandplejen</text>
+  <text x="276.0" y="1297" class="s" text-anchor="middle">tandplejeklinik</text>
+  <rect x="214.0" y="1323" width="112" height="16" rx="8" class="badge"/>
+  <text x="270.0" y="1335" class="badget" text-anchor="middle">ydernr. 905002</text>
+  <rect x="211.0" y="1304" width="118" height="16" rx="8" class="lokown"/>
+  <text x="270.0" y="1316" class="badget" text-anchor="middle">lok. 5790002399084</text>
+  <text x="36" y="1374" class="cap" text-anchor="start">Real SOR example. 194 ydernummer units sit below another OE, so do not</text>
+  <text x="36" y="1388" class="cap" text-anchor="start">assume the parent of the ydernummer unit is an SI. The location number is</text>
+  <text x="36" y="1402" class="cap" text-anchor="start">registered on the OE itself, not on the units above.</text>
+  <rect x="540" y="914" width="500" height="398" rx="10" class="panel"/>
+  <circle cx="564" cy="938" r="12" class="num"/>
+  <text x="564" y="943" class="numt" text-anchor="middle">6</text>
+  <text x="586" y="943" class="ph" text-anchor="start">Same ydernummer below several SIs</text>
+  <rect x="665.0" y="960" width="250" height="76" rx="6" class="ie"/>
+  <text x="673.0" y="976" class="tag" text-anchor="start">IE</text>
+  <text x="796.0" y="977" class="b" text-anchor="middle">Specialist company (one IE)</text>
+  <path d="M790.0,1036 V1049.0 H626.0 V1062" class="edge"/>
+  <rect x="551.0" y="1062" width="150" height="76" rx="6" class="si"/>
+  <text x="559.0" y="1078" class="tag" text-anchor="start">SI</text>
+  <text x="632.0" y="1079" class="b" text-anchor="middle">Clinic site 1</text>
+  <rect x="567.0" y="1119" width="118" height="16" rx="8" class="lokown"/>
+  <text x="626.0" y="1131" class="badget" text-anchor="middle">lok. 5790002629228</text>
+  <path d="M790.0,1036 V1049.0 H790.0 V1062" class="edge"/>
+  <rect x="715.0" y="1062" width="150" height="76" rx="6" class="si"/>
+  <text x="723.0" y="1078" class="tag" text-anchor="start">SI</text>
+  <text x="796.0" y="1079" class="b" text-anchor="middle">Clinic site 2</text>
+  <rect x="731.0" y="1119" width="118" height="16" rx="8" class="lokown"/>
+  <text x="790.0" y="1131" class="badget" text-anchor="middle">lok. 5790002636042</text>
+  <path d="M790.0,1036 V1049.0 H954.0 V1062" class="edge"/>
+  <rect x="879.0" y="1062" width="150" height="76" rx="6" class="si"/>
+  <text x="887.0" y="1078" class="tag" text-anchor="start">SI</text>
+  <text x="960.0" y="1079" class="b" text-anchor="middle">Clinic site 3</text>
+  <rect x="895.0" y="1119" width="118" height="16" rx="8" class="lokown"/>
+  <text x="954.0" y="1131" class="badget" text-anchor="middle">lok. 5790002029240</text>
+  <path d="M626.0,1138 V1151.0 H626.0 V1164" class="edge"/>
+  <rect x="551.0" y="1164" width="150" height="76" rx="6" class="oey"/>
+  <text x="559.0" y="1180" class="tag" text-anchor="start">OE</text>
+  <text x="632.0" y="1181" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="570.0" y="1221" width="112" height="16" rx="8" class="badge"/>
+  <text x="626.0" y="1233" class="badget" text-anchor="middle">ydernr. 993761</text>
+  <rect x="567.0" y="1202" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="626.0" y="1214" class="lokinht" text-anchor="middle">lok. 5790002629228</text>
+  <path d="M790.0,1138 V1151.0 H790.0 V1164" class="edge"/>
+  <rect x="715.0" y="1164" width="150" height="76" rx="6" class="oey"/>
+  <text x="723.0" y="1180" class="tag" text-anchor="start">OE</text>
+  <text x="796.0" y="1181" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="734.0" y="1221" width="112" height="16" rx="8" class="badge"/>
+  <text x="790.0" y="1233" class="badget" text-anchor="middle">ydernr. 993761</text>
+  <rect x="731.0" y="1202" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="790.0" y="1214" class="lokinht" text-anchor="middle">lok. 5790002636042</text>
+  <path d="M954.0,1138 V1151.0 H954.0 V1164" class="edge"/>
+  <rect x="879.0" y="1164" width="150" height="76" rx="6" class="oey"/>
+  <text x="887.0" y="1180" class="tag" text-anchor="start">OE</text>
+  <text x="960.0" y="1181" class="b" text-anchor="middle">Practitioner</text>
+  <rect x="898.0" y="1221" width="112" height="16" rx="8" class="badge"/>
+  <text x="954.0" y="1233" class="badget" text-anchor="middle">ydernr. 993761</text>
+  <rect x="895.0" y="1202" width="118" height="16" rx="8" class="lokinh"/>
+  <text x="954.0" y="1214" class="lokinht" text-anchor="middle">lok. 5790002029240</text>
+  <text x="556" y="1272" class="cap" text-anchor="start">Real SOR pattern (993761: 7 OEs below 4 SIs of one owner). 1,066 ydernummer</text>
+  <text x="556" y="1286" class="cap" text-anchor="start">values occur under more than one parent, so a ydernummer is not unique to one</text>
+  <text x="556" y="1300" class="cap" text-anchor="start">SI. Each site has its own location number.</text>
+  <text x="20" y="1444" class="foot" text-anchor="start">Location numbers (lok.nr.) can sit on IE, SI or OE and are inherited downwards. Of the 17,005 ydernummer units: 6,176 inherit it from the SI, 6,797 from the IE,</text>
+  <text x="20" y="1460" class="foot" text-anchor="start">25 from another OE, 252 hold their own ('egen') and 3,755 have none. Panels 2, 4 and 5 show a number registered on the IE or on the OE itself, not on the SI.</text>
+  <text x="20" y="1478" class="foot" text-anchor="start">Source: SOR open data extract, sor-filer.sundhedsdata.dk, 17 December 2026 (active units only). Counts are a snapshot. Practitioner names are omitted.</text>
+</svg>
