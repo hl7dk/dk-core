@@ -48,6 +48,9 @@ Description: "HL7 Denmark core profile for requesting a service, such as diagnos
   * ^short = "ICPC2 code"
   * system 1..
   * system = $icpc-2
+// A binding on reasonCode itself is needed for Danish displays to validate - see the comment on the
+// dk-core-condition-code-system invariant in DkCoreCondition.fsh.
+* reasonCode from DkCoreServiceRequestReasonCodes (extensible)
 
 
 Instance: JohnsServiceRequest

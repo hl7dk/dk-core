@@ -1127,3 +1127,29 @@ Description: "WHO ATC codes for vaccines, being the codes that descend from J07,
 * ^experimental = false
 * ^copyright = "This value set includes content from the WHO ATC classification, which is copyright © World Health Organization Collaborating Centre for Drug Statistics Methodology. See https://www.who.int/tools/atc-ddd-toolkit/atc-classification"
 * codes from system $atc where concept is-a #J07
+
+ValueSet: DkCoreConditionCodes
+Id: dk-core-condition-codes
+Title: "DK Core Condition Codes"
+Description: "Union of the code systems used by the coding slices of the DK Core Condition profile: SNOMED CT condition codes, ICD-10 and the Danish ICD-10 extensions, ICPC-2, and the FSIII, FFB and SKS diagnosis (D-hierarchy) systems."
+* ^status = #active
+* ^experimental = false
+* include codes from valueset DkCoreDiagnosisCodes
+* include codes from valueset DkCoreIcpc2Codes
+* include codes from valueset $condition-code
+* include codes from system urn:oid:1.2.208.176.2.21
+* include codes from system urn:oid:1.2.208.176.2.22
+* include codes from system urn:oid:1.2.208.176.2.4.12
+
+ValueSet: DkCoreServiceRequestReasonCodes
+Id: dk-core-servicerequest-reason-codes
+Title: "DK Core ServiceRequest Reason Codes"
+Description: "Union of the code systems used by the coding slices of ServiceRequest.reasonCode in the DK Core Person ServiceRequest profile: SNOMED CT, ICD-10 and the Danish ICD-10 extensions, ICPC-2, and the FSIII, FFB and SKS diagnosis (D-hierarchy) systems."
+* ^status = #active
+* ^experimental = false
+* include codes from valueset DkCoreDiagnosisCodes
+* include codes from valueset DkCoreIcpc2Codes
+* include codes from system $sct-int
+* include codes from system urn:oid:1.2.208.176.2.21
+* include codes from system urn:oid:1.2.208.176.2.22
+* include codes from system urn:oid:1.2.208.176.2.4.12
