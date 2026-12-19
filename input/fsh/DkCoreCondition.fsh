@@ -49,24 +49,11 @@ Description: "HL7 Denmark core profile for professionally asserted conditions, a
   * ^short = "ICPC2 code"
   * system 1..
   * system = $icpc-2
-* code obeys dk-core-condition-code-system
-* code from DkCoreConditionCodes (extensible)
+* code from DkCoreConditionCodes (required)
 * subject only Reference(DkCorePatient)
 * recorder only Reference(DkCorePractitioner or DkCorePractitionerRole or DkCorePatient or DkCoreRelatedPerson)
 * asserter only Reference(DkCorePractitioner or DkCorePractitionerRole)
 
-// Condition.code is bound to DkCoreConditionCodes at extensible strength and the hard rule is this invariant,
-// not a required binding, because no single terminology server hosts every code system in that value set
-// (ICPC-2 is only complete on tx.fhir.org, SKS-D and the Danish ICD-10 extensions are only on tx-nordics,
-// FSIII and FFB are on neither). The validator therefore cannot check the union: as a required binding that
-// is an error on every coding, as an extensible binding it is a warning. The codes themselves are checked
-// by the bindings on the individual slices.
-// The binding on Condition.code must stay: without one, the validator checks each coding against its code
-// system alone, where the Danish supplements (icpc2E-DK, icd10-da) are not applied, and rejects Danish displays.
-Invariant: dk-core-condition-code-system
-Description: "If Condition.code has codings, at least one of them shall come from a code system that this profile slices on: FSIII, FFB, SNOMED CT, the SKS diagnoses (D-hierarchy), ICD-10, the Danish ICD-10 extensions or ICPC-2."
-Severity: #error
-Expression: "coding.empty() or coding.where(system = 'urn:oid:1.2.208.176.2.21' or system = 'urn:oid:1.2.208.176.2.22' or system = 'http://snomed.info/sct' or system = 'urn:oid:1.2.208.176.2.4.12' or system = 'http://hl7.org/fhir/sid/icd-10' or system = 'http://hl7.dk/fhir/core/CodeSystem/icd10-danish-extensions' or system = 'http://hl7.org/fhir/sid/icpc-2').exists()"
 
 Instance: ConditionPressureUlcer
 InstanceOf: DkCoreCondition
