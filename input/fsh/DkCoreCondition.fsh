@@ -20,9 +20,9 @@ Description: "HL7 Denmark core profile for professionally asserted conditions, a
     FSIIIConditionCode 0..1 and
     SCTConditionCode 0..1 and
     FFBConditionCode 0..1 and
-    SKS-D 0..1 and
-    ICD10Diagnosis 0..1 and
-    ICD10DanishExtension 0..1 and
+    SKS-D 0..* and
+    ICD10Diagnosis 0..* and
+    ICD10DanishExtension 0..* and
     ICPC2code 0..1
 * code.coding[FSIIIConditionCode] ^short = "[DA] FSIII tilstandskode"
   * system 1..
@@ -184,5 +184,27 @@ Usage: #example
 * subject.reference = "Patient/else"
 * category = $condition-category#encounter-diagnosis
 * recordedDate = "2024-03-10"
+* clinicalStatus = $condition-clinical#active
+* verificationStatus = $condition-ver-status#confirmed
+
+// Example: ICD-10 dual classification (dagger/asterisk). Tuberculous meningitis is
+// classified with the aetiology code A17.0 (dagger) and the manifestation code G01
+// (asterisk). Both codes describe the same condition, so they go in the same
+// Condition.code, and several codings from the same code system are allowed in the
+// ICD10Diagnosis and SKS-D slices. The SKS-D codes are the Danish counterparts.
+Instance: ElseTuberculousMeningitis
+InstanceOf: DkCoreCondition
+Title: "Else tuberkuløs meningitis (ICD-10 dobbeltkodning)"
+Description: "Else, tuberkuløs meningitis. Viser ICD-10 dobbeltkodning (kors/stjerne): ætiologikoden A17.0 og manifestationskoden G01 beskriver samme tilstand og angives derfor som flere codings fra samme kodesystem i ICD10Diagnosis- og SKS-D-slicene, i én Condition."
+Usage: #example
+* language = #da
+* code.coding[ICD10Diagnosis][0] = $icd10#A17.0 "Tuberkuløs meningitis"
+* code.coding[ICD10Diagnosis][1] = $icd10#G01 "Meningitis ved bakterielle sygdomme klassificeret andetsteds"
+* code.coding[SKS-D][0] = urn:oid:1.2.208.176.2.4.12#DA170 "Tuberkuløs meningitis"
+* code.coding[SKS-D][1] = urn:oid:1.2.208.176.2.4.12#DG01 "Meningitis ved bakterielle sygdomme klassificeret andetsteds"
+* code.text = "Tuberkuløs meningitis"
+* subject.reference = "Patient/else"
+* category = $condition-category#encounter-diagnosis
+* recordedDate = "2024-05-21"
 * clinicalStatus = $condition-clinical#active
 * verificationStatus = $condition-ver-status#confirmed

@@ -24,6 +24,10 @@ Note that "unconfirmed" is not the same as a risk of developing a condition. The
 
 Condition profile cover both primary sector, secondary sector (medical specialists ([DA] speciallæger) and hospitals) and municipality cases. As such the profile should be usable in most Danish contexts.
 
+#### Coding Condition.code
+All the codings in `Condition.code` describe one and the same condition, for example the same diagnosis in SKS and ICD-10, or a Danish ICD-10 extension together with its international ICD-10 parent code. Separate conditions, such as an A-diagnosis and its B-diagnoses, are separate Condition resources.
+
+The SKS-D, ICD-10 and Danish ICD-10 extension slices allow more than one coding, for a condition that one code system classifies with several codes. An example is ICD-10 dual classification (dagger/asterisk), where the aetiology and the manifestation each have a code. See [Else tuberkuløs meningitis](Condition-ElseTuberculousMeningitis.html).
 
 #### Cross-boarder exchange
 When exchanging condition data across European borders, be aware that [HL7 EU Core  Condition](https://hl7.eu/fhir/base/2.0.0-ballot/StructureDefinition-condition-eu-core.html) requires Condition.code, whereas it has the cardinality 0..1 in DK Core. When a condition is expressed in a text, we recommend to included the text in `Condition.code.text` to ensure consistency with HL7 EU Core. 
